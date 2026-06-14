@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Prep 2026 — Staff TPM Command Center</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f7f5;
+    --bg3: #f0eeea;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #8a8a84;
+    --border: rgba(0,0,0,0.10);
+    --border2: rgba(0,0,0,0.18);
+    --accent: #378ADD;
+    --accent-bg: #E6F1FB;
+    --accent-text: #0C447C;
+    --green: #3B6D11;
+    --green-bg: #EAF3DE;
+    --green-text: #27500A;
+    --amber: #BA7517;
+    --amber-bg: #FAEEDA;
+    --amber-text: #633806;
+    --purple: #534AB7;
+    --purple-bg: #EEEDFE;
+    --purple-text: #3C3489;
+    --coral: #993C1D;
+    --coral-bg: #FAECE7;
+    --coral-text: #712B13;
+    --teal: #0F6E56;
+    --teal-bg: #E1F5EE;
+    --teal-text: #085041;
+    --red-bg: #FCEBEB;
+    --red-text: #791F1F;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg2: #252523;
+      --bg3: #2e2e2b;
+      --text: #f0ede8;
+      --text2: #a0a09a;
+      --text3: #6a6a64;
+      --border: rgba(255,255,255,0.10);
+      --border2: rgba(255,255,255,0.18);
+      --accent-bg: #0c2840;
+      --accent-text: #85B7EB;
+      --green-bg: #172404;
+      --green-text: #C0DD97;
+      --amber-bg: #2a1800;
+      --amber-text: #FAC775;
+      --purple-bg: #1a1640;
+      --purple-text: #AFA9EC;
+      --coral-bg: #2a1008;
+      --coral-text: #F5C4B3;
+      --teal-bg: #04201a;
+      --teal-text: #9FE1CB;
+      --red-bg: #2a0a0a;
+      --red-text: #F7C1C1;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border2);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .site-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .site-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .header-meta { font-size: 12px; color: var(--text3); }
+
+  /* ── LAYOUT ──────────────────────────────── */
+  .layout { display: flex; min-height: calc(100vh - 56px); }
+
+  /* ── SIDEBAR ─────────────────────────────── */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--bg);
+    border-right: 0.5px solid var(--border);
+    padding: 1.25rem 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .sidebar-section { padding: 0 1rem 0.75rem; }
+  .sidebar-label { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; padding: 0 0.5rem; margin-bottom: 4px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border-radius: var(--radius);
+    font-size: 13px; color: var(--text2); cursor: pointer;
+    transition: all 0.15s; border: none; background: none; width: 100%; text-align: left;
+  }
+  .nav-item:hover { background: var(--bg2); color: var(--text); }
+  .nav-item.active { background: var(--accent-bg); color: var(--accent-text); font-weight: 500; }
+  .nav-item .icon { font-size: 15px; flex-shrink: 0; }
+  .nav-divider { height: 0.5px; background: var(--border); margin: 0.5rem 1rem; }
+
+  /* ── MAIN CONTENT ────────────────────────── */
+  .main { flex: 1; padding: 2rem; max-width: 900px; }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .hero p { color: var(--text2); font-size: 13px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 1.25rem; }
+  .kpi { background: var(--bg2); border-radius: var(--radius); padding: 12px; text-align: center; }
+  .kpi .num { font-size: 22px; font-weight: 600; }
+  .kpi .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 1rem; }
+  .tl-box { border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--bg); }
+  .tl-box .tl-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text3); font-weight: 600; margin-bottom: 3px; }
+  .tl-box .tl-focus { font-size: 13px; font-weight: 500; }
+
+  /* ── SECTION ─────────────────────────────── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h2 { font-size: 17px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .card .sub { font-size: 13px; color: var(--text2); margin-bottom: 14px; line-height: 1.5; }
+
+  /* ── TAGS ────────────────────────────────── */
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 4px; margin-right: 4px; margin-bottom: 6px; }
+  .tag-blue { background: var(--accent-bg); color: var(--accent-text); }
+  .tag-green { background: var(--green-bg); color: var(--green-text); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .tag-teal { background: var(--teal-bg); color: var(--teal-text); }
+
+  /* ── RESOURCE LIST ───────────────────────── */
+  .resource-list { list-style: none; margin-top: 12px; }
+  .resource-list li { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; line-height: 1.5; }
+  .resource-list li:last-child { border-bottom: none; }
+  .resource-list .rtype { font-size: 10px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; font-weight: 600; flex-shrink: 0; margin-top: 2px; }
+  .yt { background: var(--red-bg); color: var(--red-text); }
+  .web { background: var(--green-bg); color: var(--green-text); }
+  .course { background: var(--purple-bg); color: var(--purple-text); }
+  .book { background: var(--amber-bg); color: var(--amber-text); }
+  .tool { background: var(--teal-bg); color: var(--teal-text); }
+  .resource-list a { color: var(--accent-text); text-decoration: none; }
+  .resource-list a:hover { text-decoration: underline; }
+
+  /* ── GRID ────────────────────────────────── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ── CHECKLIST ───────────────────────────── */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; line-height: 1.5; }
+  .checklist li:last-child { border-bottom: none; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+  .dot-blue { background: var(--accent); }
+  .dot-green { background: #639922; }
+  .dot-amber { background: #EF9F27; }
+  .dot-purple { background: var(--purple); }
+  .dot-teal { background: var(--teal); }
+  .dot-coral { background: var(--coral); }
+
+  /* ── COMPANY GRID ────────────────────────── */
+  .company-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+  .company-card { border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--bg); }
+  .company-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .company-card ul { list-style: none; }
+  .company-card ul li { font-size: 12px; color: var(--text2); padding: 2px 0; border-bottom: 0.5px solid var(--border); }
+  .company-card ul li:last-child { border-bottom: none; }
+
+  /* ── INFO BOX ────────────────────────────── */
+  .info-box { background: var(--bg2); border-radius: var(--radius); padding: 12px 14px; font-size: 13px; margin-top: 10px; line-height: 1.6; }
+  .info-box strong { font-weight: 600; display: block; margin-bottom: 4px; }
+
+  /* ── SECTION GROUP TITLE ─────────────────── */
+  .group-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; margin-top: 4px; display: flex; align-items: center; gap: 7px; }
+
+  /* ── TEMPLATE BLOCKS ─────────────────────── */
+  .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tpl-box { background: var(--bg2); border-radius: var(--radius); padding: 10px 12px; }
+  .tpl-box h4 { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .tpl-box p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* ── PHASE ROW ───────────────────────────── */
+  .phase-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .phase-box { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 8px 12px; font-size: 12px; }
+  .phase-box strong { display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+
+  /* ─── BEHAVIORAL TABS ────────────────────── */
+  .bq-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .bq-tab { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); cursor: pointer; color: var(--text2); transition: all 0.15s; }
+  .bq-tab:hover { background: var(--bg2); }
+  .bq-tab.active { background: var(--accent-bg); color: var(--accent-text); border-color: var(--accent); }
+  .bq-view { display: none; }
+  .bq-view.active { display: block; }
+
+  /* ── STAR-L FRAMEWORK ────────────────────── */
+  .framework-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 1.25rem; }
+  .fw-box { border-radius: var(--radius); padding: 12px; border: 0.5px solid var(--border); background: var(--bg); }
+  .fw-letter { font-size: 24px; font-weight: 700; margin-bottom: 3px; }
+  .fw-name { font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+  .fw-desc { font-size: 11px; color: var(--text2); line-height: 1.4; }
+  .fw-time { font-size: 10px; margin-top: 7px; padding: 2px 7px; border-radius: 4px; display: inline-block; font-weight: 600; }
+
+  /* ── GOOD VS GREAT ───────────────────────── */
+  .gg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gg-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; background: var(--bg); }
+  .gg-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .gg-row { font-size: 12px; color: var(--text2); padding: 5px 0; border-bottom: 0.5px solid var(--border); line-height: 1.4; }
+  .gg-row:last-child { border-bottom: none; }
+  .gg-row strong { display: block; font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 1px; }
+
+  /* ── SCORE BAR ───────────────────────────── */
+  .score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .score-bar-wrap { flex: 1; height: 5px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 3px; }
+  .score-row-label { font-size: 12px; min-width: 145px; }
+  .score-row-val { font-size: 11px; font-weight: 600; min-width: 90px; text-align: right; }
+  .score-sub { font-size: 11px; color: var(--text3); line-height: 1.4; margin-bottom: 10px; padding-left: 155px; }
+
+  /* ── Q BANK ──────────────────────────────── */
+  .q-category { margin-bottom: 1.25rem; }
+  .q-cat-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+  .q-list { display: flex; flex-direction: column; gap: 6px; }
+  .q-item { border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--bg); overflow: hidden; }
+  .q-header { padding: 10px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; cursor: pointer; }
+  .q-header:hover { background: var(--bg2); }
+  .q-text { font-size: 13px; line-height: 1.45; flex: 1; }
+  .q-badges { display: flex; gap: 4px; flex-wrap: wrap; flex-shrink: 0; }
+  .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  .b-amz { background: var(--amber-bg); color: var(--amber-text); }
+  .b-goo { background: var(--accent-bg); color: var(--accent-text); }
+  .b-met { background: var(--purple-bg); color: var(--purple-text); }
+  .b-ms { background: var(--green-bg); color: var(--green-text); }
+  .b-freq { background: var(--red-bg); color: var(--red-text); }
+  .q-chevron { font-size: 13px; color: var(--text3); transition: transform 0.2s; flex-shrink: 0; margin-top: 2px; }
+  .q-chevron.open { transform: rotate(180deg); }
+  .q-body { display: none; padding: 0 12px 12px; border-top: 0.5px solid var(--border); }
+  .q-body.open { display: block; }
+  .probe-list { list-style: none; margin-top: 8px; }
+  .probe-list li { font-size: 12px; color: var(--text2); padding: 3px 0; display: flex; gap: 6px; line-height: 1.4; }
+  .probe-list li::before { content: "→"; color: var(--text3); flex-shrink: 0; }
+  .tip-box { background: var(--bg2); border-radius: var(--radius); padding: 8px 10px; font-size: 12px; margin-top: 8px; color: var(--text2); line-height: 1.5; }
+  .tip-box strong { font-weight: 600; color: var(--text); font-size: 12px; }
+
+  /* ── EXAMPLE ANSWER ──────────────────────── */
+  .example-q { font-size: 14px; font-weight: 500; padding: 12px 14px; background: var(--bg2); border-radius: var(--radius); border-left: 3px solid var(--accent); margin-bottom: 1rem; line-height: 1.5; }
+  .star-block { margin-bottom: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .star-label { padding: 8px 12px; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+  .star-content { padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--text2); }
+  .ann-note { font-size: 11px; margin-top: 8px; padding: 7px 10px; border-radius: var(--radius); line-height: 1.4; }
+  .ann-good { background: var(--amber-bg); color: var(--amber-text); }
+  .ann-great { background: var(--teal-bg); color: var(--teal-text); }
+
+  /* ── DO DONT ─────────────────────────────── */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+  .do-box { background: var(--teal-bg); color: var(--teal-text); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .dont-box { background: var(--red-bg); color: var(--red-text); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .do-box h4, .dont-box h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .do-box ul, .dont-box ul { list-style: none; }
+  .do-box ul li, .dont-box ul li { padding: 3px 0; font-size: 12px; display: flex; gap: 6px; line-height: 1.4; }
+
+  /* ── STORY BANK ──────────────────────────── */
+  .story-bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .story-item { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px; text-align: center; font-size: 12px; color: var(--text2); }
+  .story-item .si { font-size: 16px; display: block; margin-bottom: 4px; }
+
+  /* ── MILESTONE ROW ───────────────────────── */
+  .milestone-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .ms-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px; text-align: center; }
+  .ms-box .ms-num { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+  .ms-box .ms-sub { font-size: 11px; color: var(--text2); }
+
+  /* ── PORTFOLIO HOST TABLE ────────────────── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { font-size: 11px; font-weight: 600; color: var(--text2); text-align: left; padding: 6px 10px; border-bottom: 0.5px solid var(--border2); background: var(--bg2); }
+  td { padding: 8px 10px; border-bottom: 0.5px solid var(--border); vertical-align: top; line-height: 1.4; }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent-text); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  .site-footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--text3); border-top: 0.5px solid var(--border); margin-top: 2rem; }
+
+  /* ── WEEKLY PLANNER ──────────────────────── */
+  .week-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+  .week-btn { font-size: 12px; padding: 5px 11px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); cursor: pointer; color: var(--text2); transition: all .15s; }
+  .week-btn:hover { background: var(--bg2); }
+  .week-btn.active { background: var(--accent-bg); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  .week-btn.complete { background: var(--green-bg); color: var(--green-text); border-color: var(--green); }
+  .week-btn.partial { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); }
+  .week-view { display: none; }
+  .week-view.active { display: block; }
+
+  .week-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .week-meta { flex: 1; }
+  .week-meta h2 { font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+  .week-meta p { font-size: 13px; color: var(--text2); line-height: 1.4; }
+  .week-progress-wrap { text-align: right; flex-shrink: 0; }
+  .week-progress-num { font-size: 22px; font-weight: 600; color: var(--accent); }
+  .week-progress-lbl { font-size: 11px; color: var(--text3); }
+  .week-progress-bar { width: 120px; height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+  .week-progress-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width .3s; }
+
+  .day-block { margin-bottom: 1rem; }
+  .day-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text3); margin-bottom: 6px; padding: 4px 0; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .day-badge { font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+  .task-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: var(--radius); margin-bottom: 4px; border: 0.5px solid var(--border); background: var(--bg); cursor: pointer; transition: all .15s; user-select: none; }
+  .task-item:hover { border-color: var(--border2); background: var(--bg2); }
+  .task-item.done { background: var(--green-bg); border-color: rgba(0,0,0,0.06); }
+  .task-item.done .task-text { color: var(--text3); text-decoration: line-through; text-decoration-color: var(--text3); }
+  .task-item.done .task-title { color: var(--text3); }
+  .task-item.carried { background: var(--amber-bg); border-color: rgba(0,0,0,0.06); }
+
+  .task-cb { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border2); background: var(--bg); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .task-item.done .task-cb { background: #639922; border-color: #639922; }
+  .task-cb-tick { font-size: 11px; color: white; display: none; }
+  .task-item.done .task-cb-tick { display: block; }
+
+  .task-body { flex: 1; min-width: 0; }
+  .task-title { font-size: 13px; font-weight: 500; line-height: 1.3; margin-bottom: 2px; }
+  .task-text { font-size: 12px; color: var(--text2); line-height: 1.4; }
+  .task-tag { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px; font-weight: 600; margin-right: 4px; margin-top: 4px; }
+
+  .week-summary-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1.25rem; }
+  .wsb-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 12px; text-align: center; }
+  .wsb-box .wsb-num { font-size: 20px; font-weight: 600; }
+  .wsb-box .wsb-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .carried-section { margin-top: 1rem; padding: 10px 12px; background: var(--amber-bg); border-radius: var(--radius); border: 0.5px solid rgba(0,0,0,0.06); }
+  .carried-title { font-size: 12px; font-weight: 600; color: var(--amber-text); margin-bottom: 6px; }
+
+  .notif-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--accent-bg); border-radius: var(--radius); border: 0.5px solid var(--border); margin-bottom: 1.25rem; font-size: 13px; flex-wrap: wrap; }
+  .notif-banner p { flex: 1; color: var(--accent-text); line-height: 1.4; }
+  .notif-btn { font-size: 12px; padding: 5px 12px; background: var(--accent); color: white; border: none; border-radius: var(--radius); cursor: pointer; white-space: nowrap; font-weight: 600; }
+  .notif-btn:hover { opacity: 0.9; }
+  .notif-btn.granted { background: #639922; }
+  .notif-btn.denied { background: var(--text3); cursor: default; }
+
+  .phase-banner { padding: 10px 14px; border-radius: var(--radius); margin-bottom: 1rem; font-size: 13px; border: 0.5px solid var(--border); }
+
+  .reset-btn { font-size: 11px; padding: 3px 8px; border: 0.5px solid var(--border2); border-radius: 4px; background: var(--bg); cursor: pointer; color: var(--text3); float: right; }
+  .reset-btn:hover { background: var(--bg2); color: var(--text); }
+
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 1rem; }
+    .kpi-row, .grid2, .framework-grid, .gg-grid, .do-dont, .tpl-grid { grid-template-columns: 1fr; }
+    .company-grid { grid-template-columns: 1fr 1fr; }
+    .framework-grid { grid-template-columns: 1fr; }
+    .week-summary-bar { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-title">
+    <div class="dot"></div>
+    Job Prep 2026 — Staff TPM Command Center
+  </div>
+  <div class="header-meta">Arindam · Data & Analytics · AI/Doc Management · 21+ years</div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Overview</div>
+    <button class="nav-item active" onclick="showSection('dashboard')">
+      <span class="icon">🏠</span> Dashboard
+    </button>
+    <button class="nav-item" onclick="showSection('weekly')" id="nav-weekly">
+      <span class="icon">📅</span> Weekly planner
+    </button>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Preparation tracks</div>
+    <button class="nav-item" onclick="showSection('profiles')"><span class="icon">👤</span> Profiles</button>
+    <button class="nav-item" onclick="showSection('faang')"><span class="icon">🏢</span> FAANG patterns</button>
+    <button class="nav-item" onclick="showSection('sysdesign')"><span class="icon">🕸</span> System design</button>
+    <button class="nav-item" onclick="showSection('data')"><span class="icon">🗄</span> Data engineering</button>
+    <button class="nav-item" onclick="showSection('cloud')"><span class="icon">☁️</span> Cloud computing</button>
+    <button class="nav-item" onclick="showSection('ai')"><span class="icon">🧠</span> AI / LLMs</button>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Interview readiness</div>
+    <button class="nav-item" onclick="showSection('behavioral')"><span class="icon">💬</span> Behavioral Q bank</button>
+    <button class="nav-item" onclick="showSection('binder')"><span class="icon">📓</span> Experience binder</button>
+    <button class="nav-item" onclick="showSection('portfolio')"><span class="icon">📁</span> Portfolio</button>
+    <button class="nav-item" onclick="showSection('linkedin')"><span class="icon">🔗</span> LinkedIn growth</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<section class="section active" id="sec-dashboard">
+  <div class="hero">
+    <h1>🚀 Job Switch 2026 — Your preparation command center</h1>
+    <p>Staff TPM · 21+ years · Data &amp; Analytics · AI/Document Management · Targeting FAANG &amp; Tier-1 companies</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="num" style="color:var(--accent)">3–6</div><div class="lbl">Month runway</div></div>
+      <div class="kpi"><div class="num" style="color:#639922">10</div><div class="lbl">Prep tracks</div></div>
+      <div class="kpi"><div class="num" style="color:#EF9F27">5</div><div class="lbl">Target companies</div></div>
+      <div class="kpi"><div class="num" style="color:var(--purple)">60+</div><div class="lbl">Curated resources</div></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-box"><div class="tl-label">Months 1–2</div><div class="tl-focus">Foundation &amp; profiles</div></div>
+      <div class="tl-box"><div class="tl-label">Months 3–4</div><div class="tl-focus">Deep prep &amp; portfolio</div></div>
+      <div class="tl-box"><div class="tl-label">Months 5–6</div><div class="tl-focus">Mock interviews &amp; apply</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 Where to start this week</h2>
+    <ul class="checklist">
+      <li><span class="dot dot-blue"></span><strong>Experience binder first</strong> — Spend 2 hours gathering raw impact data from your 3 Intuit programs before memories fade</li>
+      <li><span class="dot dot-blue"></span><strong>LinkedIn audit</strong> — Turn on Creator Mode, update headline to include AI + Data + TPM, add Featured section</li>
+      <li><span class="dot dot-blue"></span><strong>Anthropic Academy</strong> — Enroll in the free 13-course track at anthropic.skilljar.com</li>
+      <li><span class="dot dot-blue"></span><strong>AWS SAA-C03</strong> — Start Stephane Maarek's Udemy course (highest-rated, covers 80% of cloud interview questions)</li>
+      <li><span class="dot dot-blue"></span><strong>Prepare your signature story</strong> — QBAA Bank Statement Extraction as your cross-functional leadership answer</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PROFILES ═══════════ -->
+<section class="section" id="sec-profiles">
+  <div class="card">
+    <h2>👤 Updating LinkedIn &amp; resume</h2>
+    <div class="sub">Your public face needs to scream impact, not activity. Both profiles should be refreshed with quantified outcomes before you apply anywhere.</div>
+    <span class="tag tag-blue">Month 1</span><span class="tag tag-purple">Ongoing</span>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="group-title">LinkedIn checklist</div>
+        <ul class="checklist">
+          <li><span class="dot dot-blue"></span>Headline: Role + domain + differentiator (e.g. "Staff TPM | AI &amp; Data Engineering Programs | 21 yrs")</li>
+          <li><span class="dot dot-blue"></span>About section: 3-para story arc — who you are, what you've driven, where you're headed</li>
+          <li><span class="dot dot-blue"></span>Each role: 3–5 bullets with metric format "Did X by doing Y, resulting in Z"</li>
+          <li><span class="dot dot-blue"></span>Skills: Prioritize Program Management, Data Engineering, AI/ML, System Design, Cloud, Agile</li>
+          <li><span class="dot dot-blue"></span>Featured section: Add portfolio links, published articles, or AI projects</li>
+          <li><span class="dot dot-blue"></span>Creator mode ON + post frequency 3x/week</li>
+          <li><span class="dot dot-blue"></span>Get 5+ recommendations from PMs, Eng leads, and stakeholders</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-title">Resume checklist</div>
+        <ul class="checklist">
+          <li><span class="dot dot-green"></span>2-page max for 21 years — keep it tight</li>
+          <li><span class="dot dot-green"></span>ATS-safe: single column, standard fonts, no tables/graphics</li>
+          <li><span class="dot dot-green"></span>Summary: 3–4 lines targeted to each role applied</li>
+          <li><span class="dot dot-green"></span>Tailor keywords from each JD — use Jobscan to check match %</li>
+          <li><span class="dot dot-green"></span>Include: $ impact, team size, scope of programs, cross-functional reach</li>
+          <li><span class="dot dot-green"></span>AI &amp; Cloud certifications in a dedicated section</li>
+          <li><span class="dot dot-green"></span>GitHub / portfolio URL visible on header</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype tool">Tool</span><a href="https://www.jobscan.co" target="_blank">Jobscan.co</a> — ATS keyword match checker for your resume vs each JD</li>
+      <li><span class="rtype web">Guide</span><a href="https://www.linkedin.com/business/talent/blog/talent-acquisition/linkedin-profile-tips" target="_blank">LinkedIn's own profile tips for senior professionals</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://resume.io" target="_blank">Resume.io</a> — ATS-friendly resume builder with TPM templates</li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/watch?v=BYUy1yvjHxE" target="_blank">Jeff Su — How to write a resume that gets shortlisted</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://enhancv.com" target="_blank">Enhancv</a> — Impact-statement builder for experience bullets</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FAANG ═══════════ -->
+<section class="section" id="sec-faang">
+  <div class="card">
+    <h2>🏢 FAANG interview patterns for Staff TPM</h2>
+    <div class="sub">Staff-level TPM interviews at FAANG are 5–6 round loops. Preparing for FAANG absolutely covers smaller/captive companies — the depth is higher at FAANG so you'll be over-prepared for the rest.</div>
+    <div class="company-grid">
+      <div class="company-card">
+        <h3 style="color:var(--accent-text)">Google</h3>
+        <ul>
+          <li>Googleyness + Leadership (BQ)</li>
+          <li>Technical program deep-dives</li>
+          <li>Strategy &amp; roadmap</li>
+          <li>Cross-functional influence</li>
+          <li>Metrics &amp; data decisions</li>
+        </ul>
+      </div>
+      <div class="company-card">
+        <h3 style="color:var(--amber-text)">Amazon</h3>
+        <ul>
+          <li>16 Leadership Principles</li>
+          <li>Bar Raiser round</li>
+          <li>Operational excellence</li>
+          <li>Writing sample (6-pager)</li>
+          <li>Scope &amp; complexity estimation</li>
+        </ul>
+      </div>
+      <div class="company-card">
+        <h3 style="color:var(--purple-text)">Meta</h3>
+        <ul>
+          <li>Execution &amp; delivery</li>
+          <li>Leadership &amp; influence</li>
+          <li>Product strategy sense</li>
+          <li>Cross-team program mgmt</li>
+          <li>Data-driven decisions</li>
+        </ul>
+      </div>
+      <div class="company-card">
+        <h3 style="color:var(--green-text)">Microsoft</h3>
+        <ul>
+          <li>Growth mindset (Satya's model)</li>
+          <li>Customer obsession</li>
+          <li>Technical program execution</li>
+          <li>Azure/cloud fluency</li>
+          <li>Diversity &amp; inclusion lens</li>
+        </ul>
+      </div>
+      <div class="company-card">
+        <h3 style="color:var(--teal-text)">Apple</h3>
+        <ul>
+          <li>Deep technical knowledge</li>
+          <li>Attention to detail</li>
+          <li>Integration &amp; dependency mgmt</li>
+          <li>Innovation &amp; craft</li>
+          <li>BQ with Apple values</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:14px">
+      <strong>Will FAANG prep cover smaller/captive companies?</strong>
+      Yes — FAANG interview rigor is the ceiling. Smaller tech firms and captives (TCS, Infosys internal roles, GCCs like JP Morgan, Goldman, HSBC tech centres) use similar behavioral + system design + program execution rounds but at lower depth. If you can handle a Google/Amazon loop, a captive GCC loop is a subset. The only gap: some product companies ask case studies (Uber/Stripe-style) — add 2–3 case prep sessions.
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype web">Guide</span><a href="https://igotanoffer.com/blogs/tech/google-program-manager-interview" target="_blank">iGotAnOffer — Google TPM interview guide</a></li>
+      <li><span class="rtype web">Guide</span><a href="https://igotanoffer.com/blogs/tech/amazon-program-manager-interview" target="_blank">iGotAnOffer — Amazon TPM interview guide</a></li>
+      <li><span class="rtype web">Forum</span><a href="https://www.teamblind.com/company/Google/posts" target="_blank">Blind.com — Real interview experiences at Google, Meta, Amazon</a></li>
+      <li><span class="rtype course">Platform</span><a href="https://www.exponent.com/courses/program-manager" target="_blank">Exponent TPM Course — End-to-end program manager interview prep</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@tryexponent" target="_blank">Exponent — PM/TPM interview prep channel (mock interviews)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ SYSTEM DESIGN ═══════════ -->
+<section class="section" id="sec-sysdesign">
+  <div class="card">
+    <h2>🕸 System design interview preparation</h2>
+    <div class="sub">As a Staff TPM, you need deep fluency — not to code it, but to drive design conversations, ask the right questions, evaluate trade-offs, and challenge engineers. Focus on distributed systems at scale.</div>
+    <span class="tag tag-blue">Months 2–4</span>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="group-title">Core topic roadmap</div>
+        <ul class="checklist">
+          <li><span class="dot dot-purple"></span>Load balancing (L4/L7, consistent hashing, round-robin, least-connections)</li>
+          <li><span class="dot dot-purple"></span>Horizontal vs vertical scaling, auto-scaling strategies</li>
+          <li><span class="dot dot-purple"></span>Caching (CDN, Redis, write-through vs write-back, eviction policies)</li>
+          <li><span class="dot dot-purple"></span>Database design (SQL vs NoSQL, sharding, replication, CAP theorem)</li>
+          <li><span class="dot dot-purple"></span>Messaging queues (Kafka, RabbitMQ, event streaming architectures)</li>
+          <li><span class="dot dot-purple"></span>API design (REST, GraphQL, gRPC — rate limiting, versioning)</li>
+          <li><span class="dot dot-blue"></span>Resiliency patterns (circuit breaker, retry with backoff, bulkhead)</li>
+          <li><span class="dot dot-blue"></span>Redundancy &amp; HA (active-active, active-passive, geo-redundancy, failover)</li>
+          <li><span class="dot dot-blue"></span>Observability (metrics, logs, traces — SLI/SLO/SLA, alerting)</li>
+          <li><span class="dot dot-blue"></span>Performance engineering (latency vs throughput, p99, tail latency)</li>
+          <li><span class="dot dot-blue"></span>Security at scale (auth/authz, secrets management, zero trust)</li>
+          <li><span class="dot dot-blue"></span>Microservices vs monolith, service mesh, sidecars</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-title">Key practice systems to design</div>
+        <ul class="checklist">
+          <li><span class="dot dot-amber"></span>URL shortener (TinyURL) — caching, hashing, read-heavy</li>
+          <li><span class="dot dot-amber"></span>Twitter/X feed — fan-out, eventual consistency, at scale</li>
+          <li><span class="dot dot-amber"></span>Netflix video streaming — CDN, chunking, adaptive bitrate</li>
+          <li><span class="dot dot-amber"></span>WhatsApp messaging — WebSockets, presence, message ordering</li>
+          <li><span class="dot dot-amber"></span>Uber/ride-hailing — geospatial, real-time matching, surge pricing</li>
+          <li><span class="dot dot-amber"></span>Document ingestion pipeline — directly relevant to your Intuit work</li>
+          <li><span class="dot dot-amber"></span>Rate limiter — token bucket, sliding window, distributed</li>
+          <li><span class="dot dot-amber"></span>Search autocomplete — trie, CDN, typeahead at scale</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@ByteByteGo" target="_blank">ByteByteGo — Best visual system design channel (Alex Xu)</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@GauravSensei" target="_blank">Gaurav Sen — Distributed systems design deep dives</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@jordanhasnolife5761" target="_blank">Jordan Has No Life — Database internals &amp; distributed systems</a></li>
+      <li><span class="rtype web">Book/Site</span><a href="https://bytebytego.com" target="_blank">ByteByteGo.com — System Design Interview Vol 1 &amp; 2 (Alex Xu)</a></li>
+      <li><span class="rtype web">Site</span><a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction" target="_blank">HelloInterview — System design framework for senior candidates</a></li>
+      <li><span class="rtype web">Site</span><a href="https://highscalability.com" target="_blank">HighScalability.com — Real-world architecture case studies</a></li>
+      <li><span class="rtype web">Site</span><a href="https://github.com/donnemartin/system-design-primer" target="_blank">GitHub — System Design Primer (200k+ stars, comprehensive)</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.educative.io/courses/grokking-the-system-design-interview" target="_blank">Educative — Grokking System Design Interview</a></li>
+      <li><span class="rtype web">Site</span><a href="https://martinfowler.com/architecture" target="_blank">Martin Fowler — Patterns of enterprise architecture</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ DATA ENGINEERING ═══════════ -->
+<section class="section" id="sec-data">
+  <div class="card">
+    <h2>🗄 Data engineering preparation plan</h2>
+    <div class="sub">Your 21-year background in Data &amp; Analytics is a huge asset. Refresh on modern big data stack — Spark, dbt, Lakehouse architectures, streaming, and the cloud-native data ecosystem.</div>
+    <span class="tag tag-blue">Months 2–4</span>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="group-title">Must-know topics</div>
+        <ul class="checklist">
+          <li><span class="dot dot-green"></span>Data lake vs data warehouse vs Lakehouse (Delta Lake, Iceberg, Hudi)</li>
+          <li><span class="dot dot-green"></span>Apache Spark — transformations, lazy evaluation, partitioning, optimization</li>
+          <li><span class="dot dot-green"></span>Apache Kafka — event streaming, consumer groups, exactly-once semantics</li>
+          <li><span class="dot dot-green"></span>dbt (data build tool) — transformation layer, testing, documentation</li>
+          <li><span class="dot dot-green"></span>Airflow / Prefect / Dagster — orchestration, DAGs, dependency management</li>
+          <li><span class="dot dot-green"></span>Data modeling — star schema, OBT, normalization vs denormalization</li>
+          <li><span class="dot dot-green"></span>Data quality, observability &amp; governance (Great Expectations, Monte Carlo)</li>
+          <li><span class="dot dot-green"></span>Streaming pipelines — Flink, Spark Structured Streaming, Kinesis</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-title">Portfolio case studies to build</div>
+        <ul class="checklist">
+          <li><span class="dot dot-amber"></span>End-to-end batch pipeline: raw → curated → serving (simulate financial data)</li>
+          <li><span class="dot dot-amber"></span>Real-time dashboard: Kafka → Spark Streaming → dashboard (stock/IoT data)</li>
+          <li><span class="dot dot-amber"></span>Document ingestion pipeline: PDFs → extraction → structured store (aligns with your Intuit AI doc management work)</li>
+          <li><span class="dot dot-amber"></span>Data quality framework: build a dbt project with tests + alerts</li>
+          <li><span class="dot dot-amber"></span>Lakehouse on cloud: Delta Lake on Databricks/Snowflake with partitioning showcase</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@SeattleDataGuy" target="_blank">Seattle Data Guy — Modern data engineering deep dives</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@zach_wilson" target="_blank">Zach Wilson — Data engineering bootcamp, hands-on projects</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.dataengineer.io/bootcamp" target="_blank">DataEngineer.io Free Bootcamp — Hands-on DE fundamentals</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.coursera.org/professional-certificates/ibm-data-engineering" target="_blank">IBM Data Engineering Professional Certificate (Coursera)</a></li>
+      <li><span class="rtype web">Site</span><a href="https://www.databricks.com/glossary" target="_blank">Databricks Glossary — Lakehouse, Delta Lake, MLflow concepts</a></li>
+      <li><span class="rtype web">Site</span><a href="https://docs.getdbt.com/docs/introduction" target="_blank">dbt documentation — Learn transformation layer best practices</a></li>
+      <li><span class="rtype book">Book</span><a href="https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/" target="_blank">Fundamentals of Data Engineering — Joe Reis &amp; Matt Housley (O'Reilly)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ CLOUD ═══════════ -->
+<section class="section" id="sec-cloud">
+  <div class="card">
+    <h2>☁️ Cloud computing preparation plan</h2>
+    <div class="sub">Cloud fluency is now mandatory for Staff TPMs. AWS is the most interview-relevant. Refresh on IaaS/PaaS/SaaS, networking, IAM, observability, cost management, and multi-cloud design patterns.</div>
+    <span class="tag tag-blue">Months 1–3</span>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="group-title">Key domains to cover</div>
+        <ul class="checklist">
+          <li><span class="dot dot-blue"></span>Networking (VPC, subnets, security groups, NAT, VPN, Direct Connect)</li>
+          <li><span class="dot dot-blue"></span>IAM &amp; security (least privilege, roles, policies, KMS, Secrets Manager)</li>
+          <li><span class="dot dot-blue"></span>Compute (EC2, ECS/EKS, Lambda, Auto Scaling Groups, Fargate)</li>
+          <li><span class="dot dot-blue"></span>Storage (S3, EBS, EFS, Glacier — lifecycle, versioning, cross-region replication)</li>
+          <li><span class="dot dot-blue"></span>Databases on cloud (RDS, Aurora, DynamoDB, Redshift, Elasticache)</li>
+          <li><span class="dot dot-blue"></span>High availability &amp; DR (multi-AZ, multi-region, RTO/RPO, backup)</li>
+          <li><span class="dot dot-blue"></span>Cost optimization (reserved vs spot vs on-demand, Trusted Advisor)</li>
+          <li><span class="dot dot-blue"></span>Observability (CloudWatch, X-Ray, CloudTrail, AWS Config)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-title">Certification roadmap</div>
+        <ul class="checklist">
+          <li><span class="dot dot-green"></span><strong>AWS Solutions Architect – Associate</strong> (highest ROI for TPMs)</li>
+          <li><span class="dot dot-green"></span>Google Cloud Professional Cloud Architect (if targeting Google)</li>
+          <li><span class="dot dot-green"></span>AWS Data Analytics – Specialty (matches your background)</li>
+          <li><span class="dot dot-green"></span>Microsoft Azure Solutions Architect (if targeting Microsoft/Azure GCCs)</li>
+          <li><span class="dot dot-amber"></span>CKA (Certified Kubernetes Administrator) — good stretch goal</li>
+        </ul>
+        <div class="info-box" style="margin-top:10px;font-size:12px">Start with AWS SAA-C03. It covers 80% of what all interviews will test on cloud architecture.</div>
+      </div>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@TechWorldwithNana" target="_blank">TechWorld with Nana — Kubernetes, Docker, DevOps fundamentals</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@freeCodeCamp" target="_blank">freeCodeCamp — Full AWS SAA course (free, 14+ hours)</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/" target="_blank">Stephane Maarek — AWS SAA-C03 (Udemy, highest rated)</a></li>
+      <li><span class="rtype web">Site</span><a href="https://aws.amazon.com/architecture/" target="_blank">AWS Architecture Center — Reference architectures &amp; whitepapers</a></li>
+      <li><span class="rtype web">Site</span><a href="https://cloud.google.com/architecture" target="_blank">Google Cloud Architecture Framework</a></li>
+      <li><span class="rtype web">Site</span><a href="https://learn.microsoft.com/en-us/azure/architecture/" target="_blank">Microsoft Azure Architecture Center</a></li>
+      <li><span class="rtype course">Practice</span><a href="https://www.whizlabs.com/aws-solutions-architect-associate/" target="_blank">Whizlabs — AWS practice exams with detailed explanations</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ AI ═══════════ -->
+<section class="section" id="sec-ai">
+  <div class="card">
+    <h2>🧠 Artificial intelligence preparation plan</h2>
+    <div class="sub">Your Intuit AI doc management experience is a live differentiator. Layer formal AI knowledge on top — LLMs, RAG, evals, agents, and production AI systems. This will separate you at any tech company in 2026.</div>
+    <span class="tag tag-blue">Month 1</span><span class="tag tag-green">Month 3</span><span class="tag tag-purple">Ongoing</span>
+    <div class="group-title" style="margin-top:14px">Learning path (in order)</div>
+    <div class="phase-row">
+      <div class="phase-box"><strong>Phase 1 — Foundations</strong>LLMs, tokens, embeddings, attention</div>
+      <div class="phase-box"><strong>Phase 2 — Applications</strong>Prompt engineering, RAG, vector DBs</div>
+      <div class="phase-box"><strong>Phase 3 — Systems</strong>Agents, MCP, LangChain, evals</div>
+      <div class="phase-box"><strong>Phase 4 — Production</strong>Observability, cost, latency, safety</div>
+    </div>
+    <div class="group-title" style="margin-top:4px">Hands-on builds to showcase</div>
+    <ul class="checklist">
+      <li><span class="dot dot-purple"></span>RAG pipeline: Ingest PDFs → chunk → embed → store in Pinecone/Chroma → query with citations</li>
+      <li><span class="dot dot-purple"></span>AI agent: Build a tool-calling agent using LangChain or Claude's tool use API</li>
+      <li><span class="dot dot-purple"></span>Evals framework: Build a prompt evaluation harness comparing GPT-4 vs Claude on doc extraction tasks</li>
+      <li><span class="dot dot-purple"></span>Vibe coding showcase: Build a productivity app using Claude API — publish to GitHub Pages</li>
+      <li><span class="dot dot-purple"></span>MCP server: Build a custom MCP tool that integrates with Jira/Notion (directly relevant to your Intuit work)</li>
+    </ul>
+    <ul class="resource-list">
+      <li><span class="rtype course">Course</span><a href="https://anthropic.skilljar.com" target="_blank">Anthropic Academy (skilljar) — 13 free courses: prompt engineering, evals, agents</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.deeplearning.ai/short-courses/" target="_blank">DeepLearning.AI Short Courses — LangChain, RAG, agents, evals (free)</a></li>
+      <li><span class="rtype course">Course</span><a href="https://www.coursera.org/specializations/generative-ai-for-everyone" target="_blank">Andrew Ng — Generative AI for Everyone (Coursera, beginner-friendly)</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@AndrejKarpathy" target="_blank">Andrej Karpathy — Neural Networks: Zero to Hero (builds LLMs from scratch)</a></li>
+      <li><span class="rtype web">Docs</span><a href="https://docs.anthropic.com" target="_blank">Anthropic docs — Prompt engineering, tool use, MCP, evals guide</a></li>
+      <li><span class="rtype web">Site</span><a href="https://www.promptingguide.ai" target="_blank">PromptingGuide.ai — Comprehensive prompt engineering reference</a></li>
+      <li><span class="rtype web">Site</span><a href="https://python.langchain.com/docs/introduction/" target="_blank">LangChain documentation — Build AI applications and agents</a></li>
+      <li><span class="rtype course">Course</span><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank">HuggingFace LLM Course — Transformers, fine-tuning, deployment</a></li>
+      <li><span class="rtype web">Site</span><a href="https://github.com/anthropics/anthropic-cookbook" target="_blank">Anthropic Cookbook — Hands-on recipes for Claude API use cases</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ BEHAVIORAL ═══════════ -->
+<section class="section" id="sec-behavioral">
+  <div class="card">
+    <h2>💬 Behavioral interview question bank</h2>
+    <div class="sub">25 high-frequency questions · STAR-L framework · Good vs great answer rubric · Annotated full example</div>
+
+    <div class="bq-tabs">
+      <button class="bq-tab active" onclick="switchBQ('framework')">STAR-L framework</button>
+      <button class="bq-tab" onclick="switchBQ('goodgreat')">Good vs great</button>
+      <button class="bq-tab" onclick="switchBQ('qbank')">Question bank (25)</button>
+      <button class="bq-tab" onclick="switchBQ('example')">Full example answer</button>
+      <button class="bq-tab" onclick="switchBQ('dodont')">Do's &amp; don'ts</button>
+    </div>
+
+    <!-- BQ: STAR-L FRAMEWORK -->
+    <div class="bq-view active" id="bq-framework">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5">The STAR-L format is the gold standard at Staff+ levels. The L (Learning) is what separates senior candidates — it shows self-awareness, growth, and systems thinking. Every answer should run 90–120 seconds spoken.</p>
+      <div class="framework-grid">
+        <div class="fw-box" style="border-top:3px solid var(--accent)">
+          <div class="fw-letter" style="color:var(--accent)">S</div>
+          <div class="fw-name">Situation</div>
+          <div class="fw-desc">Set the scene. Company stage, team size, stakes, timeline, your role. No vague generalities.</div>
+          <span class="fw-time" style="background:var(--accent-bg);color:var(--accent-text)">~10–15 sec</span>
+        </div>
+        <div class="fw-box" style="border-top:3px solid #639922">
+          <div class="fw-letter" style="color:#639922">T</div>
+          <div class="fw-name">Task</div>
+          <div class="fw-desc">Your specific responsibility. What was expected of you personally? Not what the team was doing.</div>
+          <span class="fw-time" style="background:var(--green-bg);color:var(--green-text)">~10 sec</span>
+        </div>
+        <div class="fw-box" style="border-top:3px solid var(--purple)">
+          <div class="fw-letter" style="color:var(--purple)">A</div>
+          <div class="fw-name">Action</div>
+          <div class="fw-desc">The heart of the answer. What did YOU do, step by step? Why those choices? What alternatives did you consider?</div>
+          <span class="fw-time" style="background:var(--purple-bg);color:var(--purple-text)">~50–60 sec</span>
+        </div>
+        <div class="fw-box" style="border-top:3px solid var(--coral)">
+          <div class="fw-letter" style="color:var(--coral)">R</div>
+          <div class="fw-name">Result</div>
+          <div class="fw-desc">Quantified outcomes. Business impact, not just "we shipped it." Metrics, customer reach, cost/time saved.</div>
+          <span class="fw-time" style="background:var(--coral-bg);color:var(--coral-text)">~20–25 sec</span>
+        </div>
+        <div class="fw-box" style="border-top:3px solid #EF9F27">
+          <div class="fw-letter" style="color:#EF9F27">L</div>
+          <div class="fw-name">Learning</div>
+          <div class="fw-desc">What would you do differently? What did this change in how you lead? The Staff-level signal.</div>
+          <span class="fw-time" style="background:var(--amber-bg);color:var(--amber-text)">~15 sec</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>The three-layer depth model for Staff TPM</strong>
+        <div class="grid2" style="margin-top:8px;gap:8px">
+          <div style="font-size:12px"><strong style="display:block;margin-bottom:3px">Layer 1 — What happened</strong><span style="color:var(--text2)">The surface story. Events, actions, timeline. Every candidate tells this. Necessary but not sufficient.</span></div>
+          <div style="font-size:12px"><strong style="display:block;margin-bottom:3px">Layer 2 — Why you decided</strong><span style="color:var(--text2)">Your reasoning. Trade-offs considered. Options you rejected and why. This is where good answers live.</span></div>
+          <div style="font-size:12px"><strong style="display:block;margin-bottom:3px;color:var(--accent-text)">Layer 3 — What it reveals (great)</strong><span style="color:var(--text2)">Systemic thinking. The principle you applied. What changed in how you operate afterward. This is the Staff signal.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BQ: GOOD VS GREAT -->
+    <div class="bq-view" id="bq-goodgreat">
+      <div class="gg-grid">
+        <div class="gg-card" style="border-top:3px solid #EF9F27">
+          <h3>⚡ Good answer — passes the bar</h3>
+          <div class="gg-row"><strong>Scope</strong>Clear STAR structure, covers what happened, mentions a result</div>
+          <div class="gg-row"><strong>Specificity</strong>Names the project but result is vague ("improved things significantly")</div>
+          <div class="gg-row"><strong>Agency</strong>Uses "we" frequently — role is somewhat unclear</div>
+          <div class="gg-row"><strong>Metrics</strong>1 metric cited, often a % without context ("30% faster")</div>
+          <div class="gg-row"><strong>Complexity</strong>Single stakeholder or team dimension; linear narrative</div>
+          <div class="gg-row"><strong>Trade-offs</strong>Not discussed — answer goes straight to the chosen path</div>
+          <div class="gg-row"><strong>Learning</strong>Missing, or a platitude ("communication is important")</div>
+          <div class="gg-row"><strong>Senior signal</strong>Shows execution capability — "I can run programs"</div>
+        </div>
+        <div class="gg-card" style="border-top:3px solid #639922">
+          <h3>⭐ Great answer — raises the bar</h3>
+          <div class="gg-row"><strong>Scope</strong>Full STAR-L — sets stakes early, ends with systemic learning</div>
+          <div class="gg-row"><strong>Specificity</strong>Named program, team size, timeline, budget context, stakeholder titles</div>
+          <div class="gg-row"><strong>Agency</strong>Uses "I" — owns decisions, not the team. Separates your role from the collective</div>
+          <div class="gg-row"><strong>Metrics</strong>2–3 connected metrics: delivery outcome + business impact + efficiency gain</div>
+          <div class="gg-row"><strong>Complexity</strong>Cross-functional, competing priorities, org-level dependencies named explicitly</div>
+          <div class="gg-row"><strong>Trade-offs</strong>Explicitly states options on the table and why you chose what you did</div>
+          <div class="gg-row"><strong>Learning</strong>Specific and honest — changed how you operate afterward. Shows growth mindset.</div>
+          <div class="gg-row"><strong>Senior signal</strong>Shows judgment — "I know when to escalate vs absorb vs push back"</div>
+        </div>
+      </div>
+      <div class="group-title" style="margin-top:4px">The five scoring dimensions interviewers use</div>
+      <div class="card" style="margin-bottom:0">
+        <div class="score-row"><span class="score-row-label" style="font-size:12px">Scope of impact</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:60%;background:#EF9F27"></div></div><span class="score-row-val" style="color:#EF9F27">Good: team-level</span></div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px"></span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:92%;background:#639922"></div></div><span class="score-row-val" style="color:#639922">Great: org-wide</span></div>
+        <div class="score-sub">Great: multi-team, org-wide, or cross-product. The bigger the blast radius of your actions, the stronger the signal.</div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px">Decision quality</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:55%;background:#EF9F27"></div></div><span class="score-row-val" style="color:#EF9F27">Good: chose option</span></div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px"></span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:93%;background:#639922"></div></div><span class="score-row-val" style="color:#639922">Great: principled</span></div>
+        <div class="score-sub">Good: chose A over B. Great: explains 3 options, criteria used to evaluate, and what you'd have needed to see to choose differently.</div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px">Data fluency</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:50%;background:#EF9F27"></div></div><span class="score-row-val" style="color:#EF9F27">Good: 1 metric</span></div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px"></span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:90%;background:#639922"></div></div><span class="score-row-val" style="color:#639922">Great: metric chain</span></div>
+        <div class="score-sub">Great: baseline → target → achieved, plus leading indicators you tracked, plus downstream business metric.</div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px">Influence w/o authority</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:48%;background:#EF9F27"></div></div><span class="score-row-val" style="color:#EF9F27">Good: informed leaders</span></div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px"></span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:91%;background:#639922"></div></div><span class="score-row-val" style="color:#639922">Great: changed minds</span></div>
+        <div class="score-sub">Good: escalated up. Great: named who resisted, why they resisted, exactly what you did to shift them, and what you gave up in exchange.</div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px">Self-awareness</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:30%;background:#EF9F27"></div></div><span class="score-row-val" style="color:#EF9F27">Good: implicit</span></div>
+        <div class="score-row"><span class="score-row-label" style="font-size:12px"></span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:89%;background:#639922"></div></div><span class="score-row-val" style="color:#639922">Great: applied learning</span></div>
+        <div class="score-sub">Good: doesn't address it. Great: explicitly names what you'd change and has already applied that learning in a subsequent situation.</div>
+      </div>
+    </div>
+
+    <!-- BQ: QUESTION BANK -->
+    <div class="bq-view" id="bq-qbank">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5">Click any question to see follow-up probes and what the interviewer is really testing. &nbsp;<span class="badge b-amz">Amazon</span> <span class="badge b-goo">Google</span> <span class="badge b-met">Meta</span> <span class="badge b-ms">Microsoft</span> <span class="badge b-freq">Must-prep</span></p>
+
+      <!-- LEADERSHIP -->
+      <div class="q-category">
+        <div class="q-cat-title" style="color:var(--coral-text)">👑 Leadership &amp; influence (core for Staff TPM)</div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you drove a large, complex cross-functional program with no formal authority over the teams involved.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How many teams? What were the competing priorities you had to navigate?</li>
+                <li>Who was your most difficult stakeholder, and what specifically did you do to bring them onboard?</li>
+                <li>How did you track dependencies across teams without a unified tool?</li>
+                <li>What would you have done if the engineering lead continued to push back after your second attempt?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Org navigation at scale. Do you rely on hierarchy or earned trust? Can you name the specific person who resisted and articulate the exact lever you used to shift them?</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe a situation where you had to push back on your VP or Director. How did you do it, and what happened?</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What data or evidence did you bring to support your position?</li>
+                <li>What was at risk if you didn't push back?</li>
+                <li>Did they agree with you in the end? If not, how did you proceed?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Intellectual courage and judgment. They want to see you speak up with data, not emotion, and that you know when to disagree-and-commit vs when to escalate further.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Give me an example of when you identified a technical risk early in a program and how you managed it.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span><span class="badge b-ms">Microsoft</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you spot the risk — design review, data, or gut feeling?</li>
+                <li>What mitigation options did you evaluate before choosing your approach?</li>
+                <li>Did the risk materialize? If yes, how prepared were you?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Technical depth and proactive risk management. A Staff TPM should read a tech spec, spot architecture landmines, and have a plan before the problem is obvious.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you had to make a major decision with incomplete or ambiguous information.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-amz">Amazon</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What was the cost of waiting for more information vs deciding with what you had?</li>
+                <li>What assumptions did you explicitly call out before deciding?</li>
+                <li>How did you communicate the uncertainty to stakeholders?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Bias for action + principled decision-making under ambiguity. Amazon's LP directly. They want to see you can move without perfect data and still be rigorous about assumptions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAILURE -->
+      <div class="q-category">
+        <div class="q-cat-title" style="color:var(--amber-text)">⚠ Failure, conflict &amp; difficult situations</div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a program that failed or significantly missed its goals. What happened and what did you do?</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>When did you first realize the program was at risk? Were there early signals you missed?</li>
+                <li>What was the impact on the business and on the team?</li>
+                <li>What was your specific role in the failure — own it clearly</li>
+                <li>What concrete process change did you make afterward to prevent recurrence?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Self-awareness, ownership, and learning agility. Great answers own a specific personal mistake, not just "we underestimated scope."</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe a situation where two senior stakeholders had directly conflicting priorities. How did you resolve it?</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span><span class="badge b-amz">Amazon</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>Did you try to resolve it yourself first or escalate immediately?</li>
+                <li>How did you facilitate the conversation between the two parties?</li>
+                <li>Was there a winner and a loser, or did you find a third option?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Political navigation and conflict resolution. Great candidates broker the conversation directly, not through escalation.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time a team member wasn't performing or wasn't meeting their commitments to your program.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-ms">Microsoft</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>Did you go to their manager, or address it with them directly first?</li>
+                <li>How did you establish what "meeting commitments" meant — was it clear upfront?</li>
+                <li>What was the outcome, and did the relationship survive?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> People judgment and directness. They want to see you addressed it early, directly, and with empathy — not waited until the program was on fire.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Give an example of when you delivered difficult or unwelcome news to leadership or a customer.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How early did you raise the red flag vs waiting until you were sure?</li>
+                <li>Did you come with just the problem, or with proposed options?</li>
+                <li>What was the reaction, and how did you manage that moment?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Transparency under pressure. Weak answers delay the bad news. Strong answers show you surfaced it early, with context and options, not just a status-red email.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS -->
+      <div class="q-category">
+        <div class="q-cat-title" style="color:var(--accent-text)">📊 Metrics, data &amp; outcomes</div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe how you've defined and tracked success metrics for a complex engineering initiative. Walk me through your approach.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you distinguish between leading indicators and lagging outcomes?</li>
+                <li>What happened when the metrics told a story that engineering didn't like?</li>
+                <li>How did you handle metric drift — when the measure stopped being useful?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Data-driven program management. They want to see you set baselines, defined both leading and lagging indicators, and used metrics to make decisions — not just report status.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time a metric or data point revealed something unexpected about your program, and how you responded.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you validate that the metric was accurate before acting on it?</li>
+                <li>Did the finding change the program direction? How did you communicate that pivot?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Analytical courage. Weak candidates ignore inconvenient data. Strong candidates name what changed in their plan and why.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you improved an inefficient process. How did you identify it and what was the quantified improvement?</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-ms">Microsoft</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What was the baseline — how did you measure the old process?</li>
+                <li>What resistance did you encounter from people invested in the old way?</li>
+                <li>Is the improvement sustained, or did the team drift back?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Continuous improvement mindset (Amazon Invent &amp; Simplify LP). Key: have a before number, an after number, and show the change stuck.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCALING -->
+      <div class="q-category">
+        <div class="q-cat-title" style="color:var(--purple-text)">🚀 Scaling, prioritization &amp; strategy</div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you had to prioritize across multiple programs when you couldn't do them all.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-amz">Amazon</span><span class="badge b-met">Meta</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What framework or criteria did you use to evaluate priorities?</li>
+                <li>Who did you involve in the prioritization decision?</li>
+                <li>What did you explicitly de-prioritize and what were the consequences?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Strategic judgment. They want a framework and evidence you made a hard call — not that you tried to do everything.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe how you have scaled a team, process, or platform when the org was growing faster than infrastructure could support.</span>
+              <div class="q-badges"><span class="badge b-met">Meta</span><span class="badge b-goo">Google</span><span class="badge b-amz">Amazon</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What was the breaking point that triggered the scaling effort?</li>
+                <li>Did you scale through process, tooling, or headcount — and why that choice?</li>
+                <li>What did you give up or accept as a trade-off to move faster?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Scalability thinking. Not just "we grew the team" but what architectural or process decisions did you make to 10x capacity without 10x headcount?</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you influenced the long-term technical strategy or roadmap of an organization beyond your immediate program.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-ms">Microsoft</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did your influence extend beyond your own team's roadmap?</li>
+                <li>What data or narrative did you bring to make the case?</li>
+                <li>What changed in the org's direction as a result?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Staff-level scope. At L6+, you're expected to influence the org, not just run programs within it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INNOVATION -->
+      <div class="q-category">
+        <div class="q-cat-title" style="color:var(--teal-text)">👥 Collaboration, customer &amp; innovation</div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you went significantly beyond the requirements to deliver something exceptional for customers or internal users.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you know you were solving the right problem for the customer?</li>
+                <li>Did you have explicit customer input, or did you infer the need?</li>
+                <li>What was the business case for going above requirements?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Amazon's Customer Obsession LP. The customer insight must precede the decision, not post-rationalize it.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe a time you introduced a new technology, approach, or idea that was initially met with skepticism.</span>
+              <div class="q-badges"><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span><span class="badge b-ms">Microsoft</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you validate the idea before pitching it more broadly?</li>
+                <li>What was the most compelling argument against it, and how did you address it?</li>
+                <li>Did it succeed? What would have made it succeed faster?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Innovation + influence. Your Dragonbot/MCP skill work at Intuit is a perfect story here.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you had to build trust with a team or stakeholder who was initially resistant or skeptical of you.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What was the root cause of their skepticism — past experience, political territory, or your approach?</li>
+                <li>What specific actions built trust, and over what timeline?</li>
+                <li>How do you know you earned it — what was the signal?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Relationship building and emotional intelligence. Name the specific person, their specific concern, and the concrete thing you did differently to earn trust.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Tell me about a time you had to learn something completely new, quickly, to succeed in a role or program.</span>
+              <div class="q-badges"><span class="badge b-ms">Microsoft</span><span class="badge b-amz">Amazon</span><span class="badge b-goo">Google</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you identify the fastest path to productive competence (vs deep expertise)?</li>
+                <li>What mistakes did you make during the learning curve?</li>
+                <li>How did you signal to stakeholders that you were learning without undermining their confidence?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Learning agility and growth mindset. Your transition from pure data/analytics TPM into AI doc management is a perfect live example of this.</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">What is the most complex program you've ever managed, and what made it complex? Walk me through it.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-amz">Amazon</span><span class="badge b-freq">Must-prep</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>What was the hardest single problem within it — technical, organizational, or timeline?</li>
+                <li>How did you keep the program coherent when multiple workstreams were moving simultaneously?</li>
+                <li>What was the thing that almost killed it, and how did you recover?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Your ceiling. This is your signature story — deliver it in 3 minutes cold. Complexity means: many teams, many unknowns, real business stakes, real friction. Not just "many tickets."</div>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-header" onclick="toggleQ(this)">
+              <span class="q-text">Describe a time you operated effectively under significant ambiguity — when the scope, ownership, or success criteria were unclear.</span>
+              <div class="q-badges"><span class="badge b-goo">Google</span><span class="badge b-met">Meta</span></div>
+              <span class="q-chevron">▾</span>
+            </div>
+            <div class="q-body">
+              <ul class="probe-list">
+                <li>How did you create clarity when the org above you hadn't yet provided it?</li>
+                <li>What assumptions did you make explicit, and how did you get them validated?</li>
+                <li>Looking back, what would you have done differently in the first two weeks?</li>
+              </ul>
+              <div class="tip-box"><strong>What they're testing:</strong> Ambiguity tolerance and self-direction — a core Staff+ competency. Great answers show you drove alignment rather than waited for it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BQ: EXAMPLE -->
+    <div class="bq-view" id="bq-example">
+      <div class="example-q">"Tell me about a time you drove a large, complex cross-functional program with no formal authority over the teams involved."</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5">Answer calibrated to your background — based on your QBAA Bank Statement Extraction work at Intuit. Good version and great version shown for each block so you can see exactly where the upgrade happens.</p>
+
+      <div class="star-block">
+        <div class="star-label" style="background:var(--accent-bg)"><span style="color:var(--accent-text);font-size:12px;font-weight:600">S — Situation</span><span style="font-size:11px;color:var(--accent-text)">~10–15 seconds</span></div>
+        <div class="star-content">
+          <div class="ann-note ann-good" style="margin-bottom:8px"><strong>Good:</strong> "At Intuit, I was managing a bank statement extraction program that involved multiple engineering teams."</div>
+          <div class="ann-note ann-great"><strong>Great (use this):</strong> "At Intuit, within the IDX Document Management org, I was assigned as the Staff TPM for the QBAA Bank Statement Extraction program — a 9-month initiative spanning 4 engineering teams across 2 orgs, with zero direct reporting lines to any of them. The program sat on the critical path for QuickBooks' AI-powered bookkeeping capability, serving ~3M small business users. If we slipped, it impacted a hard regulatory compliance deadline tied to the product launch."
+          <br><br><strong>Why great:</strong> Stakes named (3M users, regulatory deadline). Scope precise (4 teams, 2 orgs, 9 months). Complexity shown immediately — no authority, critical path, cross-org.</div>
+        </div>
+      </div>
+
+      <div class="star-block">
+        <div class="star-label" style="background:var(--green-bg)"><span style="color:var(--green-text);font-size:12px;font-weight:600">T — Task</span><span style="font-size:11px;color:var(--green-text)">~10 seconds</span></div>
+        <div class="star-content">
+          <div class="ann-note ann-good" style="margin-bottom:8px"><strong>Good:</strong> "I was responsible for coordinating across the teams and making sure we delivered on time."</div>
+          <div class="ann-note ann-great"><strong>Great (use this):</strong> "My specific mandate was to build the program infrastructure from scratch — there was no existing tracking, no dependency map, no shared definition of done — and to drive the 4 teams to a unified launch, while managing 3 external partner dependencies that had their own release schedules I couldn't control."
+          <br><br><strong>Why great:</strong> Owns the specific hard problem — not just "coordinate" but "build from nothing." Names the external constraint (partner dependencies) that made it harder.</div>
+        </div>
+      </div>
+
+      <div class="star-block">
+        <div class="star-label" style="background:var(--purple-bg)"><span style="color:var(--purple-text);font-size:12px;font-weight:600">A — Action</span><span style="font-size:11px;color:var(--purple-text)">~50–60 seconds — the heart of the answer</span></div>
+        <div class="star-content">
+          <div class="ann-note ann-good" style="margin-bottom:8px"><strong>Good:</strong> "I set up weekly syncs, created a shared tracker, and escalated blockers to leadership when needed."</div>
+          <div class="ann-note ann-great"><strong>Great (use this):</strong> "I took three deliberate steps. First, I spent week one doing structured 1-on-1s with each engineering lead — not to set up meetings, but specifically to understand what their team was being asked to deprioritize to work on this program. That told me immediately where the motivation risk was. One team lead, whose team was pulled from a higher-visibility roadmap item, was the highest churn risk.
+          <br><br>I made a deliberate decision to invest disproportionately in that relationship — I paired him with our Director of Engineering for a bi-weekly 'how can I make this easier for your team' conversation, rather than escalating friction upward, which would have created adversarial dynamics.
+          <br><br>Second, I built a dependency registry — not a Jira board, which teams ignored — but a lightweight narrative doc I published every Monday, showing each team exactly what was blocking them, what they were blocking, and what decisions were needed that week. Within 3 weeks, team leads started updating it themselves without being asked.
+          <br><br>Third, when we hit a technical ambiguity in week 6 — whether to use async or synchronous extraction for multi-page statements — I ran a 48-hour spike rather than letting it stall in design review. I involved the 2 relevant eng leads and the product owner, structured the decision criteria, and got alignment in one session instead of the three-week debate that typically happened."
+          <br><br><strong>Why great:</strong> Three specific actions, each with a named problem. Names the specific person and tactic. Shows trade-off reasoning (narrative doc vs Jira). Shows urgency and judgment on the technical decision.</div>
+        </div>
+      </div>
+
+      <div class="star-block">
+        <div class="star-label" style="background:var(--coral-bg)"><span style="color:var(--coral-text);font-size:12px;font-weight:600">R — Result</span><span style="font-size:11px;color:var(--coral-text)">~20–25 seconds</span></div>
+        <div class="star-content">
+          <div class="ann-note ann-good" style="margin-bottom:8px"><strong>Good:</strong> "We delivered the program on time and the extraction accuracy improved significantly."</div>
+          <div class="ann-note ann-great"><strong>Great (use this):</strong> "We launched on schedule — the first major cross-org program in this space to hit the compliance deadline in two years. Extraction accuracy reached 94.3% on multi-page bank statements at launch, up from a 67% baseline in the prototype phase. The dependency registry model I built was adopted by two other programs in IDX within the following quarter. And the at-risk engineering team lead became one of my strongest advocates — he specifically cited the program in his own promo packet."
+          <br><br><strong>Why great:</strong> Named baseline vs outcome (67% → 94.3%). Business outcome (compliance deadline). Multiplier effect (2 programs adopted the model). Human outcome (relationship recovered and became an asset).</div>
+        </div>
+      </div>
+
+      <div class="star-block">
+        <div class="star-label" style="background:var(--amber-bg)"><span style="color:var(--amber-text);font-size:12px;font-weight:600">L — Learning</span><span style="font-size:11px;color:var(--amber-text)">~15 seconds — the Staff-level signal</span></div>
+        <div class="star-content">
+          <div class="ann-note ann-good" style="margin-bottom:8px"><strong>Good:</strong> "I learned that communication and building relationships early are key to program success."</div>
+          <div class="ann-note ann-great"><strong>Great (use this):</strong> "The most durable thing I took from this was understanding motivation risk as the primary program risk — not timeline or scope. When a team is involuntarily allocated to your program, their engagement is your constraint, and no amount of process will fix a motivation problem. I now spend the first two weeks of every new program explicitly mapping motivation and incentive alignment across teams before I touch the plan."
+          <br><br><strong>Why great:</strong> Names a specific, transferable mental model — "motivation risk." Shows it changed how they operate going forward. Gives the interviewer a window into how you think at Staff level.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BQ: DO/DON'T -->
+    <div class="bq-view" id="bq-dodont">
+      <div class="do-dont">
+        <div class="do-box">
+          <h4>✓ Always do these</h4>
+          <ul>
+            <li><span>→</span>Use "I" not "we" — own your specific actions</li>
+            <li><span>→</span>Name the person (role level) who was difficult, not "a stakeholder"</li>
+            <li><span>→</span>Lead with the stakes — what was at risk if you failed?</li>
+            <li><span>→</span>State 2–3 options you considered before acting</li>
+            <li><span>→</span>Give a before/after metric pair, not just a % improvement</li>
+            <li><span>→</span>End with a specific, honest learning — not a platitude</li>
+            <li><span>→</span>Pause after your answer and invite follow-up</li>
+            <li><span>→</span>Keep Situation + Task to under 20% of total answer time</li>
+            <li><span>→</span>Practice out loud — written prep is not enough</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <h4>✗ Never do these</h4>
+          <ul>
+            <li><span>→</span>Hypothetical answers — "what I would do is..." — use a real story</li>
+            <li><span>→</span>Blame the team, org, or leadership for failures you were part of</li>
+            <li><span>→</span>Use vague outcome language: "improved significantly," "team was happy"</li>
+            <li><span>→</span>Start with "So..." or "That's a great question" — get to context immediately</li>
+            <li><span>→</span>Recycle the same story for 3+ questions — prepare 8–10 distinct stories</li>
+            <li><span>→</span>Skip the Learning — it's where interviewers distinguish good from great</li>
+            <li><span>→</span>Exceed 3 minutes — interviewers switch off at 3:30</li>
+            <li><span>→</span>Describe what the team did when asked what YOU did</li>
+            <li><span>→</span>Avoid the failure question — it signals insecurity, not humility</li>
+          </ul>
+        </div>
+      </div>
+      <div class="group-title">Your story bank — prepare at least one story per theme</div>
+      <div class="story-bank">
+        <div class="story-item"><span class="si">👑</span>Leadership without authority</div>
+        <div class="story-item"><span class="si">❌</span>Failure &amp; recovery</div>
+        <div class="story-item"><span class="si">📊</span>Data-driven decision</div>
+        <div class="story-item"><span class="si">👥</span>Conflict resolution</div>
+        <div class="story-item"><span class="si">⚠</span>Bad news delivery</div>
+        <div class="story-item"><span class="si">💡</span>Innovation with skepticism</div>
+        <div class="story-item"><span class="si">⚖</span>Tough prioritization</div>
+        <div class="story-item"><span class="si">📚</span>Rapid learning</div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+</section>
+
+<!-- ═══════════ EXPERIENCE BINDER ═══════════ -->
+<section class="section" id="sec-binder">
+  <div class="card">
+    <h2>📓 Experience binder template</h2>
+    <div class="sub">Build one binder entry per major program from the last 4 years. The goal: walk into any interview with a specific, quantified story ready in 90 seconds for any question theme.</div>
+    <span class="tag tag-blue">Month 1 — do this first</span>
+    <div class="tpl-grid" style="margin-top:14px">
+      <div class="tpl-box"><h4>1. Program basics</h4><p>Name, duration, your role, team size, total eng headcount, stakeholders, budget managed (if any)</p></div>
+      <div class="tpl-box"><h4>2. Business context</h4><p>Why did this program exist? What business problem were you solving? What was the $ impact / strategic relevance?</p></div>
+      <div class="tpl-box"><h4>3. Your specific contribution</h4><p>What would NOT have happened without you? Be precise. Avoid "we" — use "I" to own your impact.</p></div>
+      <div class="tpl-box"><h4>4. Key decisions made</h4><p>What trade-off decisions did you drive? What options were on the table? How did you decide?</p></div>
+      <div class="tpl-box"><h4>5. Challenges &amp; blockers</h4><p>What was hardest? Which dependencies were most painful? How did you resolve them? Who did you have to influence?</p></div>
+      <div class="tpl-box"><h4>6. Outcomes (quantified)</h4><p>Delivered on time? % reduction in latency/cost/error. # customers impacted. Revenue enabled. SLA improvements.</p></div>
+      <div class="tpl-box"><h4>7. Learnings</h4><p>What did you learn from this program? What would you do differently? Shows growth mindset.</p></div>
+      <div class="tpl-box"><h4>8. Interview question tags</h4><p>Tag each story: leadership, conflict, failure, ambiguity, metrics, influence, scaling, technical risk, stakeholder comms</p></div>
+    </div>
+    <div class="info-box" style="margin-top:14px">
+      <strong>Recommended programs to document from your Intuit tenure</strong>
+      <ul class="checklist" style="margin-top:8px">
+        <li><span class="dot dot-amber"></span>QB Money Bills &amp; Receipts Ingestion — AI doc pipeline, multi-team coordination</li>
+        <li><span class="dot dot-amber"></span>QBAA Bank Statement Extraction — data extraction, accuracy metrics, partner dependencies</li>
+        <li><span class="dot dot-amber"></span>IES Doc Management FY26 — AI-driven, architecture decisions, program setup from scratch</li>
+        <li><span class="dot dot-amber"></span>Data &amp; Analytics programs from earlier years — big data scale, governance, impact</li>
+      </ul>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype tool">Tool</span><a href="https://www.notion.so" target="_blank">Notion — Best tool to build your experience binder (use a database view)</a></li>
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/watch?v=B7RHqkSYIFc" target="_blank">STAR method deep dive for senior PM/TPM roles</a></li>
+      <li><span class="rtype web">Guide</span><a href="https://www.levels.fyi/blog/behavioral-interview-prep.html" target="_blank">Levels.fyi — Behavioral prep tips from senior eng managers</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PORTFOLIO ═══════════ -->
+<section class="section" id="sec-portfolio">
+  <div class="card">
+    <h2>📁 Portfolio — showcasing your work</h2>
+    <div class="sub">As a TPM building AI/data literacy, a visible portfolio of working projects beats any credential. Here's what to build and where to host it.</div>
+    <span class="tag tag-green">Months 2–4</span>
+    <div class="group-title" style="margin-top:14px">Hosting options — comparison</div>
+    <table style="margin-top:8px">
+      <tr><th>Platform</th><th>Best for</th><th>Cost</th><th>Link</th></tr>
+      <tr><td><strong>GitHub + GitHub Pages</strong></td><td>Source code, live demos of HTML/JS apps like Ledger &amp; NutriCalc</td><td>Free</td><td><a href="https://pages.github.com" target="_blank">pages.github.com</a></td></tr>
+      <tr><td><strong>Vercel</strong></td><td>Portfolio site + Next.js/React projects with custom domain</td><td>Free tier</td><td><a href="https://vercel.com" target="_blank">vercel.com</a></td></tr>
+      <tr><td><strong>Netlify</strong></td><td>Static HTML files (this tool!), drag-and-drop deploy</td><td>Free tier</td><td><a href="https://netlify.com" target="_blank">netlify.com</a></td></tr>
+      <tr><td><strong>Notion public page</strong></td><td>System design write-ups, experience binder extracts</td><td>Free</td><td><a href="https://notion.so" target="_blank">notion.so</a></td></tr>
+      <tr><td><strong>Substack / Medium</strong></td><td>Thought leadership articles that drive LinkedIn traffic</td><td>Free</td><td><a href="https://substack.com" target="_blank">substack.com</a></td></tr>
+    </table>
+    <div class="info-box" style="margin-top:12px">
+      <strong>Recommended stack</strong>
+      GitHub + GitHub Pages for all code projects. A portfolio site at arindam.dev (or similar) built with Next.js deployed on Vercel — list your projects, link to GitHub, embed live demos. Your existing NutriCalc, Inner Pages, Ledger, and AI Systems Atlas tools are ready to link today.
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype tool">Tool</span><a href="https://github.com" target="_blank">GitHub — Primary code portfolio. Free unlimited public repos.</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://vercel.com" target="_blank">Vercel — Deploy Next.js portfolio site in minutes, free tier</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://www.netlify.com" target="_blank">Netlify — For static HTML apps, drag-and-drop deploy</a></li>
+      <li><span class="rtype web">Template</span><a href="https://github.com/timlrx/tailwind-nextjs-starter-blog" target="_blank">Tailwind + Next.js blog/portfolio starter (free GitHub template)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ LINKEDIN ═══════════ -->
+<section class="section" id="sec-linkedin">
+  <div class="card">
+    <h2>🔗 LinkedIn followership growth plan</h2>
+    <div class="sub">Your combined expertise in Data, AI, and TPM is genuinely rare. LinkedIn creator mode + consistent weekly content = inbound opportunities within 3 months.</div>
+    <span class="tag tag-blue">Start Month 1</span><span class="tag tag-purple">Ongoing</span>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="group-title">Content pillars (rotate weekly)</div>
+        <ul class="checklist">
+          <li><span class="dot dot-blue"></span><strong>AI/TPM intersection</strong> — "How AI is changing program management" — your lived Intuit experience</li>
+          <li><span class="dot dot-blue"></span><strong>Data engineering insights</strong> — Trends, tools, architecture decisions simplified for leaders</li>
+          <li><span class="dot dot-blue"></span><strong>Career advice for TPMs</strong> — What to prepare, how to navigate FAANG loops, L6+ skills</li>
+          <li><span class="dot dot-blue"></span><strong>Build in public</strong> — Share what you're learning (AI courses, vibe coding experiments, tools)</li>
+          <li><span class="dot dot-blue"></span><strong>Industry commentary</strong> — React to AI/cloud/fintech news with your POV</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-title">Posting strategy</div>
+        <ul class="checklist">
+          <li><span class="dot dot-green"></span>Post 3x per week: Mon (insight), Wed (story/lesson), Fri (commentary)</li>
+          <li><span class="dot dot-green"></span>First line = hook. No preamble. Make them stop scrolling in 3 words.</li>
+          <li><span class="dot dot-green"></span>Use numbered lists (1–5 points) — highest engagement format</li>
+          <li><span class="dot dot-green"></span>End every post with a question to drive comments</li>
+          <li><span class="dot dot-green"></span>Comment meaningfully on 10 posts/day in your niche (first 30 min = best reach)</li>
+          <li><span class="dot dot-green"></span>Connect with 5–10 new people/week: TPMs, EMs, DE leaders at target companies</li>
+          <li><span class="dot dot-green"></span>Reply to every comment within 2 hours (algorithm rewards engagement)</li>
+          <li><span class="dot dot-green"></span>Write 1 long-form article/month (newsletter feature)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="group-title" style="margin-top:4px">Growth milestones to aim for</div>
+    <div class="milestone-row">
+      <div class="ms-box"><div class="ms-num" style="color:var(--accent)">Month 2</div><div class="ms-sub">500+ new connections in niche</div></div>
+      <div class="ms-box"><div class="ms-num" style="color:#639922">Month 4</div><div class="ms-sub">1 post crossing 10k impressions</div></div>
+      <div class="ms-box"><div class="ms-num" style="color:var(--purple)">Month 6</div><div class="ms-sub">Inbound recruiter messages weekly</div></div>
+    </div>
+    <ul class="resource-list">
+      <li><span class="rtype yt">YouTube</span><a href="https://www.youtube.com/@JustinWelsh" target="_blank">Justin Welsh — LinkedIn content strategy for professionals</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://taplio.com" target="_blank">Taplio — LinkedIn scheduling, analytics, and content inspiration</a></li>
+      <li><span class="rtype tool">Tool</span><a href="https://www.shield.app" target="_blank">Shield Analytics — Track your LinkedIn post performance</a></li>
+      <li><span class="rtype web">Guide</span><a href="https://www.socialpilot.co/blog/linkedin-algorithm" target="_blank">LinkedIn Algorithm Guide 2026 — How to maximize reach</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ WEEKLY PLANNER ═══════════ -->
+<section class="section" id="sec-weekly">
+
+  <!-- Notification banner -->
+  <div class="notif-banner" id="notif-banner">
+    <span style="font-size:20px">🔔</span>
+    <p><strong>Sunday morning reminders at 10 AM IST</strong> — Enable browser notifications so this tool reminds you every Sunday to review your weekly checklist and carry forward anything incomplete.</p>
+    <button class="notif-btn" id="notif-btn" onclick="requestNotifPermission()">Enable reminders</button>
+  </div>
+
+  <!-- Overall progress summary -->
+  <div class="week-summary-bar" id="global-summary">
+    <div class="wsb-box"><div class="wsb-num" id="gs-total" style="color:var(--accent)">0</div><div class="wsb-lbl">Total tasks</div></div>
+    <div class="wsb-box"><div class="wsb-num" id="gs-done" style="color:#639922">0</div><div class="wsb-lbl">Completed</div></div>
+    <div class="wsb-box"><div class="wsb-num" id="gs-pct" style="color:var(--purple)">0%</div><div class="wsb-lbl">Overall progress</div></div>
+    <div class="wsb-box"><div class="wsb-num" id="gs-carried" style="color:var(--amber)">0</div><div class="wsb-lbl">Carried forward</div></div>
+  </div>
+
+  <!-- Week navigation -->
+  <div class="week-nav" id="week-nav"></div>
+
+  <!-- Week content panels (generated by JS) -->
+  <div id="week-panels"></div>
+
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  Job Prep 2026 — Arindam · Staff TPM · Progress auto-saved in your browser · Last updated June 2026
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════
+   SECTION NAVIGATION
+══════════════════════════════════════════════ */
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const navBtn = document.querySelector(`[onclick="showSection('${id}')"]`);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'weekly') renderWeeklyPlanner();
+}
+
+function switchBQ(id) {
+  document.querySelectorAll('.bq-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.bq-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('bq-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function toggleQ(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.q-chevron');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.q-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.querySelector('.q-chevron').classList.remove('open');
+  });
+  if (!isOpen) { body.classList.add('open'); chevron.classList.add('open'); }
+}
+
+/* ══════════════════════════════════════════════
+   WEEKLY PLAN DATA
+   24-week plan, starting Week 1 = now (Jun 2026)
+   Structure: { week, phase, theme, focus, days: [{label, tasks:[{id,title,text,tags}]}] }
+══════════════════════════════════════════════ */
+const PLAN = [
+  // ── MONTH 1: FOUNDATION ──────────────────────────────────────────
+  {
+    week:1, phase:"Month 1 — Foundation", theme:"Audit & quick wins",
+    focus:"Set the stage. No new learning yet — inventory your assets and get visible.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w1-m1",title:"LinkedIn audit",text:"Turn on Creator Mode, update headline to: 'Staff TPM | AI & Data Engineering Programs | Intuit | 21 yrs'",tags:["profiles"]},
+        {id:"w1-m2",title:"Experience binder — QBAA",text:"Spend 90 min writing raw notes on QBAA Bank Statement Extraction: scope, your decisions, metrics, blockers, outcomes",tags:["binder"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w1-t1",title:"LinkedIn About section",text:"Write your 3-para story arc: who you are, what you've driven (AI + Data programs), where you're headed",tags:["profiles"]},
+        {id:"w1-t2",title:"Experience binder — QB Bills",text:"Write raw notes on QB Money Bills & Receipts Ingestion program",tags:["binder"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w1-w1",title:"Enroll: Anthropic Academy",text:"Sign up at anthropic.skilljar.com — complete the 'Intro to Claude' and 'Prompt Engineering Fundamentals' courses",tags:["ai"]},
+        {id:"w1-w2",title:"GitHub setup",text:"Create a public GitHub profile, pin 3 existing repos (Ledger, NutriCalc, Inner Pages). Add README.md to each.",tags:["portfolio"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w1-h1",title:"Experience binder — IES Doc Mgmt",text:"Write raw notes on IES Doc Management FY26 program setup from scratch",tags:["binder"]},
+        {id:"w1-h2",title:"Resume v1",text:"Pull your latest resume, run it through Jobscan.co against a Staff TPM JD from Google. Note gaps.",tags:["profiles"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w1-f1",title:"LinkedIn posts — first 2",text:"Post 1: 'What I've learned managing AI document pipelines at scale' (Mon). Post 2: Career tip for TPMs (Wed).",tags:["linkedin"]},
+        {id:"w1-f2",title:"STAR-L practice — signature story",text:"Write your QBAA STAR-L answer in full on paper. Time it out loud. Target: 2–2.5 minutes.",tags:["behavioral"]}
+      ]}
+    ]
+  },
+  {
+    week:2, phase:"Month 1 — Foundation", theme:"Cloud & AI kick-off",
+    focus:"Start AWS SAA-C03 and Anthropic Academy in parallel. 1 hour each per day.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w2-m1",title:"AWS SAA-C03 — Section 1",text:"Start Stephane Maarek's Udemy course: IAM & AWS CLI (Sections 1–3, ~2.5 hrs). Take notes on IAM roles vs policies.",tags:["cloud"]},
+        {id:"w2-m2",title:"LinkedIn connection blitz",text:"Connect with 20 TPMs and Engineering Managers at Google, Amazon, Meta with a personalised note",tags:["linkedin"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w2-t1",title:"Anthropic Academy — Prompt Engineering",text:"Complete 'Prompt Engineering with Claude' course (~2 hrs). Practice: write 5 prompts for document extraction.",tags:["ai"]},
+        {id:"w2-t2",title:"Resume — impact bullets",text:"Rewrite all bullets for your last 3 Intuit roles using 'Did X by doing Y, resulting in Z' format",tags:["profiles"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w2-w1",title:"AWS SAA-C03 — EC2 & networking",text:"Complete EC2 section. Understand: instance types, security groups, VPCs, subnets, NACLs.",tags:["cloud"]},
+        {id:"w2-w2",title:"LinkedIn post",text:"Post: '3 things I wish I knew before managing AI programs' — use your Intuit experience as the source",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w2-h1",title:"System Design — ByteByteGo",text:"Watch 3 ByteByteGo videos: URL shortener, Twitter feed design, and Load Balancer deep dive. Take notes.",tags:["sysdesign"]},
+        {id:"w2-h2",title:"Behavioral bank — 3 more stories",text:"Write STAR-L notes for: (1) a failure, (2) a conflict, (3) a prioritisation decision. 1 page each.",tags:["behavioral"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w2-f1",title:"Anthropic Academy — Tool Use",text:"Complete 'Tool Use and Agents' course. Build a small tool-calling script using the Claude API.",tags:["ai"]},
+        {id:"w2-f2",title:"Weekly review & Sunday prep",text:"Review all tasks, note what's incomplete, set Sunday alarm for 10 AM reminder to check this planner.",tags:["admin"]}
+      ]}
+    ]
+  },
+  {
+    week:3, phase:"Month 1 — Foundation", theme:"System design foundations",
+    focus:"Go deep on distributed system design basics. 1 design problem per day.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w3-m1",title:"CAP theorem & consistency models",text:"Read: distributed systems primer on GitHub. Understand eventual vs strong consistency, Dynamo vs Spanner trade-offs.",tags:["sysdesign"]},
+        {id:"w3-m2",title:"LinkedIn post",text:"Post: 'How I manage dependencies across 4 engineering teams with no direct authority' (your QBAA story, condensed)",tags:["linkedin"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w3-t1",title:"Database design deep dive",text:"Study: SQL vs NoSQL trade-offs, sharding strategies (hash vs range), replication lag, read replicas. ByteByteGo video on this.",tags:["sysdesign"]},
+        {id:"w3-t2",title:"AWS — S3, RDS & Aurora",text:"Complete S3 + RDS sections on Udemy. Understand: storage classes, lifecycle, multi-AZ vs read replica.",tags:["cloud"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w3-w1",title:"Design exercise: rate limiter",text:"Design a distributed rate limiter. Cover: token bucket vs sliding window, where to store state, edge cases at scale.",tags:["sysdesign"]},
+        {id:"w3-w2",title:"Anthropic Academy — RAG",text:"Complete 'Building with Retrieval Augmented Generation' course. Understand: chunking, embedding, retrieval strategies.",tags:["ai"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w3-h1",title:"Behavioral mock — out loud",text:"Sit in front of a mirror. Answer 3 questions out loud: cross-functional program, failure, conflict. Time each.",tags:["behavioral"]},
+        {id:"w3-h2",title:"Portfolio site — plan",text:"Decide your domain name, pick Vercel or Netlify, sketch the 4 sections your portfolio site needs.",tags:["portfolio"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w3-f1",title:"AWS — Caching & ElastiCache",text:"Complete caching section. Understand: Redis vs Memcached, write-through vs lazy loading, TTL strategies.",tags:["cloud"]},
+        {id:"w3-f2",title:"LinkedIn — engage",text:"Comment meaningfully on 15 posts from TPMs/EMs in your target companies. Build visibility before posting more.",tags:["linkedin"]}
+      ]}
+    ]
+  },
+  {
+    week:4, phase:"Month 1 — Foundation", theme:"Profile polish & first portfolio pieces",
+    focus:"Finish your core profiles and deploy the first live portfolio project.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w4-m1",title:"Resume v2 — final polish",text:"Incorporate Jobscan feedback. Add AI & Data Engineering in the headline. Add a Certifications section (even if WIP).",tags:["profiles"]},
+        {id:"w4-m2",title:"Design exercise: Kafka vs SQS",text:"When to use Kafka vs SQS vs RabbitMQ. Draw the trade-off table. Practice explaining it in 90 seconds.",tags:["sysdesign"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w4-t1",title:"Deploy portfolio site",text:"Use Netlify drag-and-drop to deploy this job-prep tool + Ledger as live links. Takes 10 minutes.",tags:["portfolio"]},
+        {id:"w4-t2",title:"AWS — Auto Scaling & Load Balancers",text:"Complete ELB + ASG sections. Understand: ALB vs NLB, target groups, health checks, scale-in protection.",tags:["cloud"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w4-w1",title:"LinkedIn Featured section",text:"Add 3 items: (1) portfolio site link, (2) this prep tool if hosted, (3) your best LinkedIn post so far.",tags:["profiles"]},
+        {id:"w4-w2",title:"Anthropic Academy — Evals",text:"Complete 'Evaluating AI Systems' course. Understand: precision/recall for doc extraction, human eval vs automated.",tags:["ai"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w4-h1",title:"Experience binder — digitise",text:"Move your 3 handwritten STAR-L stories into Notion. Create a database with tags: leadership, failure, metrics, etc.",tags:["binder"]},
+        {id:"w4-h2",title:"Design exercise: Netflix CDN",text:"Design a video streaming system. Focus on: CDN strategy, chunking, adaptive bitrate, fault tolerance at edge.",tags:["sysdesign"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w4-f1",title:"Month 1 retrospective",text:"Review all 4 weeks. What's complete? What carried over? Adjust Month 2 plan based on actual pace.",tags:["admin"]},
+        {id:"w4-f2",title:"LinkedIn post — build in public",text:"Post: 'What I'm doing to prepare for Staff TPM interviews in 2026' — transparency drives engagement",tags:["linkedin"]}
+      ]}
+    ]
+  },
+
+  // ── MONTH 2: DEPTH ───────────────────────────────────────────────
+  {
+    week:5, phase:"Month 2 — Depth", theme:"AWS certification push",
+    focus:"Complete 60% of AWS SAA-C03. Set exam date (target: end of Month 3).",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w5-m1",title:"AWS — SQS, SNS & Kinesis",text:"Complete messaging services section. Understand: SQS FIFO vs standard, SNS fan-out, Kinesis shards & ordering.",tags:["cloud"]},
+        {id:"w5-m2",title:"Data Engineering — Spark fundamentals",text:"Watch Seattle Data Guy series on Apache Spark. Understand: RDDs, DataFrames, lazy evaluation, shuffle operations.",tags:["data"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w5-t1",title:"AWS — Lambda & serverless",text:"Complete Lambda section. Understand: cold starts, concurrency limits, triggers, integration with S3/DynamoDB/SQS.",tags:["cloud"]},
+        {id:"w5-t2",title:"Design exercise: WhatsApp at scale",text:"Design a messaging system: WebSockets for delivery, message ordering, presence, offline storage, E2E encryption.",tags:["sysdesign"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w5-w1",title:"Behavioral mock — video recording",text:"Record yourself answering 2 questions on video. Watch it back. Note filler words, pacing, energy level.",tags:["behavioral"]},
+        {id:"w5-w2",title:"LinkedIn post",text:"Post: 'The 5 metrics I track in every AI program' — draws on your Intuit doc management experience",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w5-h1",title:"AWS — CloudFront, Route53 & WAF",text:"Complete networking section. Understand: edge caching, TTL invalidation, failover routing, geo-restriction.",tags:["cloud"]},
+        {id:"w5-h2",title:"Data Engineering — Kafka deep dive",text:"Study Kafka: topics, partitions, consumer groups, exactly-once semantics, compaction. Zach Wilson's series.",tags:["data"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w5-f1",title:"Build: RAG pipeline v1",text:"Build a simple RAG pipeline using LangChain: ingest 3 PDFs → chunk → embed → store in Chroma → query it.",tags:["ai"]},
+        {id:"w5-f2",title:"AWS practice test — attempt 1",text:"Take a Whizlabs practice exam. Score it. Note the specific domains where you lost points.",tags:["cloud"]}
+      ]}
+    ]
+  },
+  {
+    week:6, phase:"Month 2 — Depth", theme:"Data engineering deep dive",
+    focus:"Modern data stack: dbt, Airflow, Lakehouse. Start building a portfolio pipeline.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w6-m1",title:"dbt fundamentals",text:"Complete dbt docs tutorial: models, tests, sources, documentation. Build a small dbt project on sample data.",tags:["data"]},
+        {id:"w6-m2",title:"Design exercise: Uber surge pricing",text:"Design real-time matching + dynamic pricing: geospatial indexing, demand forecasting, driver-rider matching at scale.",tags:["sysdesign"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w6-t1",title:"Airflow DAG fundamentals",text:"Study Airflow: DAG anatomy, operators, XComs, sensors, retries. Set up a local Airflow with a sample DAG.",tags:["data"]},
+        {id:"w6-t2",title:"AWS — DynamoDB & data modelling",text:"Complete DynamoDB section: single-table design, GSIs, LSIs, partition key selection, read/write units.",tags:["cloud"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w6-w1",title:"Portfolio pipeline — start",text:"Build: raw CSV financial data → Spark transformation → dbt model → query-ready table. Target: works end-to-end.",tags:["data"]},
+        {id:"w6-w2",title:"LinkedIn post",text:"Post: 'Why motivation risk is the #1 program risk no one talks about' — your STAR-L learning from QBAA",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w6-h1",title:"Behavioral mock — with a peer",text:"Find a peer (former colleague or Pramp partner). Do a 30-min mock. Get their feedback on your STAR structure.",tags:["behavioral"]},
+        {id:"w6-h2",title:"Lakehouse concepts",text:"Read: Delta Lake vs Iceberg vs Hudi comparison. Understand: ACID on data lakes, time travel, schema evolution.",tags:["data"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w6-f1",title:"Anthropic Academy — Agents",text:"Complete 'Building Agentic Systems' course. Understand: tool loops, ReAct pattern, multi-step agent design.",tags:["ai"]},
+        {id:"w6-f2",title:"AWS practice test — attempt 2",text:"Retake Whizlabs after studying weak areas from attempt 1. Target: 70%+ score.",tags:["cloud"]}
+      ]}
+    ]
+  },
+  {
+    week:7, phase:"Month 2 — Depth", theme:"System design — advanced patterns",
+    focus:"Go beyond basics: distributed transactions, consensus, observability, security at scale.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w7-m1",title:"Distributed transactions & Saga pattern",text:"Study: 2PC vs Saga pattern, choreography vs orchestration, compensating transactions. When does each break down?",tags:["sysdesign"]},
+        {id:"w7-m2",title:"Observability deep dive",text:"Study: SLI/SLO/SLA definitions, error budget model, RED method (Rate, Errors, Duration), distributed tracing.",tags:["sysdesign"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w7-t1",title:"Design exercise: search autocomplete",text:"Design typeahead at Google scale: trie vs Elasticsearch, prefix matching, personalisation, CDN caching.",tags:["sysdesign"]},
+        {id:"w7-t2",title:"AI — LangChain agent build",text:"Build a tool-calling agent: give it web search + calculator tools. Test it on 5 queries. Document the architecture.",tags:["ai"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w7-w1",title:"AWS — security deep dive",text:"Study: KMS, Secrets Manager, VPC endpoints, NACLs vs security groups, AWS Shield, WAF rules, SCPs.",tags:["cloud"]},
+        {id:"w7-w2",title:"LinkedIn post",text:"Post: 'The system design concept every Staff TPM needs to understand' (pick one — CAP theorem or SLO/SLA)",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w7-h1",title:"FAANG patterns — Amazon LP study",text:"Study all 16 Amazon Leadership Principles. Write 1-sentence definitions in your own words. Map each to a story.",tags:["faang"]},
+        {id:"w7-h2",title:"Resiliency patterns",text:"Study: circuit breaker, bulkhead, retry with exponential backoff, timeout, rate limiting. Implement 1 in code or pseudocode.",tags:["sysdesign"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w7-f1",title:"Portfolio pipeline — complete",text:"Finish the Spark → dbt pipeline. Push to GitHub with a clear README. This is your first portfolio piece.",tags:["portfolio"]},
+        {id:"w7-f2",title:"AWS practice test — attempt 3",text:"Target: 75%+. If passing mark hit, schedule the actual exam. If not, continue with 1 more week.",tags:["cloud"]}
+      ]}
+    ]
+  },
+  {
+    week:8, phase:"Month 2 — Depth", theme:"Behavioral depth & story polishing",
+    focus:"Polish all 8 core stories. Each should be fully STAR-L, timed, and tagged.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w8-m1",title:"Story 1 polish: cross-functional leadership",text:"Full STAR-L rewrite of QBAA. Add 2 follow-up answers: 'what if eng lead kept pushing back?' and 'what metrics did you use?'",tags:["behavioral"]},
+        {id:"w8-m2",title:"Story 2 polish: failure",text:"Pick a real failure from your career. Write STAR-L. Own your specific error — not the team's. Add the learning.",tags:["behavioral"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w8-t1",title:"Story 3 polish: influence without authority",text:"Different from cross-functional — this one should focus on a peer/senior you moved over time, not a program.",tags:["behavioral"]},
+        {id:"w8-t2",title:"Story 4 polish: data-driven decision",text:"Must have: a baseline metric, a decision point, what the data said, what you chose, what happened.",tags:["behavioral"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w8-w1",title:"Story 5 polish: conflict resolution",text:"Two stakeholders with conflicting priorities. You brokered it. Name both people by title, not 'a stakeholder'.",tags:["behavioral"]},
+        {id:"w8-w2",title:"Story 6 polish: innovation with skepticism",text:"Your Dragonbot/MCP skill work is perfect here. What was resisted? What evidence moved people?",tags:["behavioral"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w8-h1",title:"Story 7 polish: prioritisation",text:"When you couldn't do everything. Show the framework. Show what you killed and what the consequence was.",tags:["behavioral"]},
+        {id:"w8-h2",title:"Story 8 polish: rapid learning",text:"Your transition from Data Analytics TPM to AI doc management. Specific, honest about what you didn't know.",tags:["behavioral"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w8-f1",title:"Full behavioral run-through",text:"Do all 8 stories back-to-back out loud. Total target: under 20 minutes. Record audio. Review pacing.",tags:["behavioral"]},
+        {id:"w8-f2",title:"Month 2 retrospective",text:"Review progress. Update Notion binder. Prioritise gaps for Month 3.",tags:["admin"]}
+      ]}
+    ]
+  },
+
+  // ── MONTH 3: PRACTICE ────────────────────────────────────────────
+  {
+    week:9, phase:"Month 3 — Practice", theme:"AWS exam & AI portfolio build",
+    focus:"Take AWS SAA-C03 exam. Complete your RAG pipeline and publish it.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w9-m1",title:"AWS SAA-C03 — final cram",text:"Skim all weak areas from practice tests. Focus on: VPC architecture, RDS replication, ECS vs EKS, storage options.",tags:["cloud"]},
+        {id:"w9-m2",title:"RAG pipeline — complete",text:"Finish RAG pipeline with citations. Add a simple Gradio or Streamlit UI. Push to GitHub with full README.",tags:["ai"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w9-t1",title:"AWS exam day",text:"Take the AWS Solutions Architect Associate exam (schedule at Pearson VUE or testing centre). Results immediate.",tags:["cloud"]},
+        {id:"w9-t2",title:"Celebrate or reschedule",text:"If passed: add cert to LinkedIn + resume immediately. If not: identify gaps, reschedule for 2 weeks out.",tags:["cloud"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w9-w1",title:"Evals framework build",text:"Build a simple evaluation harness: take 20 doc extraction tasks, compare Claude vs GPT-4 output. Log accuracy, latency, cost.",tags:["ai"]},
+        {id:"w9-w2",title:"LinkedIn post — certification",text:"Post: 'Just passed AWS SAA-C03. Here's what surprised me most about preparing as a TPM (not an engineer).'",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w9-h1",title:"Design exercise: document ingestion system",text:"Design a system like your Intuit work: PDFs → extraction → structured store → search. Your domain, your expertise.",tags:["sysdesign"]},
+        {id:"w9-h2",title:"FAANG patterns — Google study",text:"Study Google's interview process: Googleyness, technical program depth, strategy sense. Read iGotAnOffer guide.",tags:["faang"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w9-f1",title:"Pramp mock interview — behavioral",text:"Schedule a free Pramp session. Do a full 45-min behavioral round. Rate the other person; get rated yourself.",tags:["behavioral"]},
+        {id:"w9-f2",title:"Data Engineering — streaming project",text:"Start: Kafka producer → consumer → simple aggregation pipeline. Can use Docker + local Kafka.",tags:["data"]}
+      ]}
+    ]
+  },
+  {
+    week:10, phase:"Month 3 — Practice", theme:"Full loop simulation — Google style",
+    focus:"Simulate a Google-style interview loop across all round types.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w10-m1",title:"Google prep: technical program round",text:"Practice: 'Walk me through how you'd technically evaluate a distributed doc processing system.' 20-min answer.",tags:["sysdesign","faang"]},
+        {id:"w10-m2",title:"Google prep: metrics round",text:"Practice: 'How would you define success for a document AI feature serving 3M users?' Focus on the metric chain.",tags:["data","faang"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w10-t1",title:"Google prep: BQ round",text:"Practice all 4 core behavioral Qs Google uses most: cross-functional, push back on leader, failure, ambiguity.",tags:["behavioral","faang"]},
+        {id:"w10-t2",title:"Google prep: strategy round",text:"Practice: 'How would you roadmap AI document management for the next 18 months?' Think like a VP, not a TPM.",tags:["faang"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w10-w1",title:"Full mock loop with peer",text:"3-hour session with a trusted colleague. 4 rounds: BQ, system design, technical program, strategy. Full feedback.",tags:["behavioral","sysdesign"]},
+        {id:"w10-w2",title:"Debrief & gaps",text:"List every question you struggled with. Map each to a preparation gap. Prioritise for next 2 weeks.",tags:["admin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w10-h1",title:"MCP server build",text:"Build a custom MCP tool: integrates with Jira (or mock Jira API) to pull program status. Document it.",tags:["ai"]},
+        {id:"w10-h2",title:"LinkedIn post",text:"Post: 'What a mock Google interview loop taught me about my own blind spots as a Staff TPM'",tags:["linkedin"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w10-f1",title:"System design — design a notification system",text:"Design: multi-channel notification (push/email/SMS), rate limiting, deduplication, preference management at scale.",tags:["sysdesign"]},
+        {id:"w10-f2",title:"Portfolio site — update",text:"Add AWS cert badge, RAG pipeline, Evals tool, and MCP server to your portfolio site. All with live links.",tags:["portfolio"]}
+      ]}
+    ]
+  },
+  {
+    week:11, phase:"Month 3 — Practice", theme:"Amazon loop simulation",
+    focus:"Simulate an Amazon-style interview loop. Amazon is the most structured — 16 LPs, Bar Raiser, writing sample.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w11-m1",title:"Amazon LP mapping",text:"Map each of your 8 stories to Amazon's 16 LPs. You need at least 1 story per LP. Find gaps.",tags:["behavioral","faang"]},
+        {id:"w11-m2",title:"Amazon 6-pager: write one",text:"Write a 1-page 'mini-6-pager' on one of your programs. Amazon format: problem, tenets, goals, options, recommendation.",tags:["faang"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w11-t1",title:"Amazon Bar Raiser prep",text:"Read about the Bar Raiser role. Understand: they're checking for bar vs current team average. Prepare for adversarial follow-ups.",tags:["faang"]},
+        {id:"w11-t2",title:"Amazon BQ deep dive: Ownership",text:"Practice: 'Tell me about a time you took ownership of a problem outside your scope.' Amazon's #1 most-asked LP.",tags:["behavioral","faang"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w11-w1",title:"Amazon BQ: Customer Obsession",text:"Practice: 'Tell me about a time you went significantly beyond requirements to deliver for a customer.' Your Intuit user story.",tags:["behavioral","faang"]},
+        {id:"w11-w2",title:"Amazon operational excellence",text:"Practice: 'How do you operate programs at scale without adding headcount?' Tie to your dependency registry innovation.",tags:["faang"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w11-h1",title:"Full Amazon mock loop",text:"4-hour simulation: LP rounds x3 + operational excellence round. Record on video. Review the next day.",tags:["behavioral","faang"]},
+        {id:"w11-h2",title:"Review Amazon mock — feedback",text:"Watch recording. Score yourself on: specificity, use of 'I', metric quality, learning depth, answer length.",tags:["behavioral"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w11-f1",title:"DeepLearning.AI — RAG short course",text:"Complete 'Building and Evaluating Advanced RAG' on deeplearning.ai (~2 hrs). Focus on re-ranking and hybrid search.",tags:["ai"]},
+        {id:"w11-f2",title:"LinkedIn article",text:"Write a 600-word LinkedIn article: 'The hidden cost of poorly managed AI program dependencies' — thought leadership",tags:["linkedin"]}
+      ]}
+    ]
+  },
+  {
+    week:12, phase:"Month 3 — Practice", theme:"Meta & Microsoft loops + gap close",
+    focus:"Simulate Meta and Microsoft loops. Also close any content gaps identified in weeks 9–11.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w12-m1",title:"Meta interview prep",text:"Meta's 5 pillars: Move Fast, Be Bold, Focus on Impact, Be Open, Build Social Value. Map 1 story to each.",tags:["faang"]},
+        {id:"w12-m2",title:"Meta BQ round simulation",text:"Practice: execution, leadership, and product sense questions. Meta asks harder product-flavoured BQ than others.",tags:["behavioral","faang"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w12-t1",title:"Microsoft growth mindset prep",text:"Satya Nadella's 3 principles: Growth mindset, Customer obsession, One Microsoft. Map stories. Highlight learning arcs.",tags:["faang"]},
+        {id:"w12-t2",title:"Microsoft technical program round",text:"Practice: 'Walk me through how you'd manage a cross-cloud program on Azure + AWS.' Azure fluency will be tested.",tags:["faang","cloud"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w12-w1",title:"Gap close: weakest system design area",text:"Identify the system design topic where you score lowest. Spend 3 hours on it. Practice explaining it in 10 minutes.",tags:["sysdesign"]},
+        {id:"w12-w2",title:"Gap close: weakest behavioral story",text:"Identify the story that sounds most generic. Rewrite with triple the specificity.",tags:["behavioral"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w12-h1",title:"Data Engineering — streaming pipeline",text:"Complete your Kafka streaming project. Add schema registry, error handling, and a simple consumer dashboard.",tags:["data"]},
+        {id:"w12-h2",title:"Month 3 full retrospective",text:"Score yourself across all 10 prep tracks. Rate each 1–5. Identify the 3 lowest for Month 4 focus.",tags:["admin"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w12-f1",title:"LinkedIn post",text:"Post: '6 weeks of interview prep as a Staff TPM — what's working, what surprised me' — transparency + value",tags:["linkedin"]},
+        {id:"w12-f2",title:"Referral outreach — start",text:"Email/DM 5 former colleagues now at target companies. Ask for a 20-min catch-up. Referrals improve callback rate by 4x.",tags:["admin"]}
+      ]}
+    ]
+  },
+
+  // ── MONTH 4: APPLICATION ──────────────────────────────────────────
+  {
+    week:13, phase:"Month 4 — Application", theme:"Resume targeting & first applications",
+    focus:"Tailor resume for each target company. Submit first 5 applications. Quality over quantity.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w13-m1",title:"Company research: Google",text:"Study Google's TPM-specific interview focus. Review their engineering blog. Note 3 programs that align with your background.",tags:["faang"]},
+        {id:"w13-m2",title:"Resume — Google version",text:"Tailor keywords: 'cross-functional', 'distributed systems', 'data-driven', 'ambiguity'. Run Jobscan against a Google JD.",tags:["profiles"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w13-t1",title:"Company research: Amazon",text:"Read Amazon's engineering blog. Review recent AI/ML program announcements. Connect your experience to their roadmap.",tags:["faang"]},
+        {id:"w13-t2",title:"Resume — Amazon version",text:"Emphasise: ownership, customer obsession metrics, bias for action examples. Amazon scans for LP language.",tags:["profiles"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w13-w1",title:"Apply: 2 target roles",text:"Submit 2 applications (Google + Amazon preferably). Use referrals if available. Custom cover letter for each.",tags:["admin"]},
+        {id:"w13-w2",title:"LinkedIn post",text:"Post: 'What I look for when choosing which FAANG company to target as a Staff TPM'",tags:["linkedin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w13-h1",title:"Exponent mock — TPM round",text:"Pay for 1 Exponent mock session. This is with a real ex-FAANG interviewer. Worth the cost at this stage.",tags:["behavioral","sysdesign"]},
+        {id:"w13-h2",title:"System design — microservices at scale",text:"Design: microservices migration from monolith. Service mesh, circuit breakers, canary deploys, rollback strategy.",tags:["sysdesign"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w13-f1",title:"Apply: 3 more roles (Meta, Microsoft, Tier-2)",text:"Submit 3 more applications. Tier-2 = strong GCCs (Goldman Sachs Tech, JP Morgan Tech, Stripe).",tags:["admin"]},
+        {id:"w13-f2",title:"AI — HuggingFace course modules",text:"Complete HuggingFace Transformers chapters 1–3. Understand: tokenisation, attention, fine-tuning concepts.",tags:["ai"]}
+      ]}
+    ]
+  },
+  {
+    week:14, phase:"Month 4 — Application", theme:"Phone screen preparation",
+    focus:"Most companies start with recruiter screen + hiring manager screen. Nail these to get to the loop.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w14-m1",title:"Recruiter screen prep",text:"Prepare a 3-minute 'Walk me through your background' answer. Opens every interview. Must be tight and compelling.",tags:["behavioral"]},
+        {id:"w14-m2",title:"'Why this company' answers",text:"Write a specific, non-generic 'Why [company]' answer for each target. Research recent engineering initiatives.",tags:["behavioral"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w14-t1",title:"'Why Staff TPM at this level' answer",text:"Prepare: 'Why are you ready for this role now?' Connect your 21 years, AI pivot, and doc management programs.",tags:["behavioral"]},
+        {id:"w14-t2",title:"Salary & comp research",text:"Research Staff TPM comp at Google, Amazon, Meta on levels.fyi. Know your target range before any recruiter call.",tags:["admin"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w14-w1",title:"HM screen prep: technical depth",text:"Practice: 'Tell me about the most technically complex program you've managed.' This opens most HM screens.",tags:["behavioral","sysdesign"]},
+        {id:"w14-w2",title:"Design exercise: document search",text:"Design a full-text search system for millions of docs: inverted index, ranking, filters, query latency targets.",tags:["sysdesign"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w14-h1",title:"Pramp mock — full round",text:"Another Pramp session. Specifically ask your partner to give you adversarial follow-ups after each answer.",tags:["behavioral"]},
+        {id:"w14-h2",title:"Data Engineering — data quality framework",text:"Set up Great Expectations on your portfolio pipeline. Add 5 data quality checks. Document what fails and why.",tags:["data"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w14-f1",title:"LinkedIn outreach to targets",text:"DM 5 Staff TPMs or EMs at your target companies. Not asking for a referral — asking to learn about their org.",tags:["linkedin"]},
+        {id:"w14-f2",title:"Portfolio update",text:"Add streaming pipeline + data quality framework to portfolio site. Each with a 2-paragraph description of what you built.",tags:["portfolio"]}
+      ]}
+    ]
+  },
+
+  // ── MONTH 5: LOOPS ───────────────────────────────────────────────
+  {
+    week:15, phase:"Month 5 — Interview Loops", theme:"Loop readiness check",
+    focus:"Final pre-loop polish. Treat every loop like it's your target company's highest-priority role.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w15-m1",title:"Complete story bank audit",text:"You need 10 distinct stories with no repeats across a 5-round loop. Verify you have them. Fill any gaps.",tags:["behavioral"]},
+        {id:"w15-m2",title:"System design — timed practice",text:"Pick a new problem (search engine). Design from scratch in 45 minutes. Assess yourself vs a model answer.",tags:["sysdesign"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w15-t1",title:"Loop debrief framework",text:"After every real interview, debrief within 1 hour: What was asked? How did you answer? What would you change?",tags:["admin"]},
+        {id:"w15-t2",title:"LinkedIn post",text:"Post: 'What managing AI programs at Intuit taught me about system design' — specific, technical, credibility-building",tags:["linkedin"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w15-w1",title:"Negotiation prep",text:"Study: how to negotiate FAANG offers. Understand: base, RSU vesting, signing bonus, refreshers, performance bands.",tags:["admin"]},
+        {id:"w15-w2",title:"Final AWS gap close",text:"If any AWS SAA-C03 domain still feels weak, do a targeted 3-hour session on it today.",tags:["cloud"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w15-h1",title:"AI build: final portfolio piece",text:"Build and publish your MCP Jira integration demo. Record a 2-minute Loom demo. Add to portfolio and LinkedIn.",tags:["ai","portfolio"]},
+        {id:"w15-h2",title:"Exponent session 2",text:"Second Exponent mock. Ask them to rate your answers on the rubric dimensions from your prep tool.",tags:["behavioral"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w15-f1",title:"Final resume check",text:"Send resume to a trusted TPM friend for a cold read. Fix anything that needs 2+ seconds to understand.",tags:["profiles"]},
+        {id:"w15-f2",title:"LinkedIn milestone",text:"Check follower count and post performance. If <500 new connections: increase outreach. If on track: keep the cadence.",tags:["linkedin"]}
+      ]}
+    ]
+  },
+  {
+    week:16, phase:"Month 5 — Interview Loops", theme:"Active loop management",
+    focus:"Manage parallel loops. Don't let scheduling drag. Push for decisions. Debrief every round.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w16-m1",title:"Active loop: pre-interview ritual",text:"For any upcoming interview this week: review company's recent blog, reread the JD, pick 3 most likely questions.",tags:["admin"]},
+        {id:"w16-m2",title:"Technical reading: LLM production",text:"Read: 'Patterns for Building LLM-based Systems and Products' (Eugene Yan). Note 3 concepts directly relevant to your AI work.",tags:["ai"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w16-t1",title:"Post-interview debrief",text:"After any interview: write notes on all questions asked and how you answered. Rate yourself 1–5 per question.",tags:["admin"]},
+        {id:"w16-t2",title:"System design: keep sharp",text:"One new design problem this week. Rotate through patterns not yet practised: hotel booking, stock exchange, gaming leaderboard.",tags:["sysdesign"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w16-w1",title:"LinkedIn post — mid-journey update",text:"Post: '16 weeks into my Staff TPM interview prep — 3 things that changed how I think about my own career'",tags:["linkedin"]},
+        {id:"w16-w2",title:"Competitor research",text:"If you've had a first-round screen somewhere: research that company deeply. Read glassdoor, blog, recent earnings calls.",tags:["admin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w16-h1",title:"Recruiter follow-up",text:"Follow up on any applications silent for >2 weeks. Send a 3-sentence email: enthusiasm, one new credential, ask for update.",tags:["admin"]},
+        {id:"w16-h2",title:"Data Engineering — finalize portfolio",text:"Ensure all 3 data engineering projects (batch pipeline, streaming, dbt) are on GitHub with READMEs + live demos.",tags:["data","portfolio"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w16-f1",title:"Offer decision framework",text:"Write your personal decision framework: how will you evaluate an offer? Comp, role scope, team, tech, growth, culture.",tags:["admin"]},
+        {id:"w16-f2",title:"Mental health & energy",text:"Non-negotiable: 1 non-work activity today. Interviews + job search is a marathon. Protect your energy deliberately.",tags:["admin"]}
+      ]}
+    ]
+  },
+
+  // ── MONTHS 5–6: CLOSE ────────────────────────────────────────────
+  {
+    week:17, phase:"Month 5–6 — Close", theme:"Offer management & negotiation",
+    focus:"If you have offers: negotiate aggressively and thoughtfully. If not: analyse what's not working.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w17-m1",title:"Offer analysis: total comp model",text:"Build a spreadsheet: compare all offers on base, RSU 4-yr, signing, refresher eligibility, bonus. Level them in $.",tags:["admin"]},
+        {id:"w17-m2",title:"Negotiation: counter-offer script",text:"Write your counter-offer script. Practice it out loud. Your counter should be specific and anchored to market data.",tags:["admin"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w17-t1",title:"Reference check preparation",text:"Alert your 3 references. Brief them on which role you're targeting and what to emphasise: program scale, AI work.",tags:["admin"]},
+        {id:"w17-t2",title:"Continue loop if needed",text:"Don't stop applying until you have a signed offer. Keep 3+ active conversations going in parallel.",tags:["admin"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w17-w1",title:"LinkedIn post — thought leadership",text:"Post a technical insight about AI program management. By now you have enough prep knowledge to teach others.",tags:["linkedin"]},
+        {id:"w17-w2",title:"Debrief any rejections",text:"Every rejection is data. Email the recruiter asking for feedback. Only ~10% respond but it's worth asking.",tags:["admin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w17-h1",title:"Competing offer leverage",text:"If you have 2 offers: use them ethically to create leverage. Call companies and ask if they can accelerate or improve.",tags:["admin"]},
+        {id:"w17-h2",title:"Team/org research",text:"For each serious offer: try to talk to 2 people who work or have worked there. Not for impression — for reality check.",tags:["admin"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w17-f1",title:"Gut check: values alignment",text:"Re-read your offer decision framework. Does the leading option align? Don't optimise only for comp.",tags:["admin"]},
+        {id:"w17-f2",title:"Thank you notes",text:"Send personalised thank-you emails to every interviewer who gave you time. Regardless of outcome.",tags:["admin"]}
+      ]}
+    ]
+  },
+  {
+    week:18, phase:"Month 5–6 — Close", theme:"Final weeks — close the loop",
+    focus:"Sign, transition, and leave well. The way you leave Intuit defines your reputation for a decade.",
+    days:[
+      { label:"Mon", tasks:[
+        {id:"w18-m1",title:"Resignation prep",text:"Write your resignation letter. Keep it positive, short, and professional. Give adequate notice (standard: 4 weeks at Staff level).",tags:["admin"]},
+        {id:"w18-m2",title:"Knowledge transfer planning",text:"Identify your 3 programs. Write a transition doc for each: status, risks, who needs to own what, key contacts.",tags:["admin"]}
+      ]},
+      { label:"Tue", tasks:[
+        {id:"w18-t1",title:"LinkedIn: announce transition",text:"Post a thoughtful, gracious departure post. Thank your team, call out 2–3 specific colleagues. No bridge burning.",tags:["linkedin"]},
+        {id:"w18-t2",title:"Internal networking — close the loop",text:"Send personal thank-you notes to 10 Intuit colleagues who helped your growth. Maintain these relationships.",tags:["linkedin"]}
+      ]},
+      { label:"Wed", tasks:[
+        {id:"w18-w1",title:"Background check & paperwork",text:"Complete all new employer onboarding paperwork, background check, equipment setup as soon as possible.",tags:["admin"]},
+        {id:"w18-w2",title:"30-60-90 day plan draft",text:"Draft your first 90 days at the new role: listening, understanding the landscape, and first win. Bring it on Day 1.",tags:["admin"]}
+      ]},
+      { label:"Thu", tasks:[
+        {id:"w18-h1",title:"Portfolio — final update",text:"Update your portfolio site: add the new role. Archive the job prep tool as a 'build in public' project. It belongs there.",tags:["portfolio"]},
+        {id:"w18-h2",title:"Celebrate",text:"You prepared for 5–6 months with discipline. Take a full day off. This moment matters.",tags:["admin"]}
+      ]},
+      { label:"Fri", tasks:[
+        {id:"w18-f1",title:"LinkedIn update",text:"Update LinkedIn with new role. Keep posting: your audience is now following your career journey.",tags:["linkedin"]},
+        {id:"w18-f2",title:"Pay it forward",text:"Message 1 TPM you know who might be preparing for their own switch. Share what helped you most.",tags:["linkedin"]}
+      ]}
+    ]
+  }
+];
+
+/* ══════════════════════════════════════════════
+   STORAGE: localStorage for persistence
+══════════════════════════════════════════════ */
+const STORE_KEY = 'jobprep2026_v1';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+
+function saveState(state) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e) {}
+}
+
+function toggleTask(taskId) {
+  const state = loadState();
+  state[taskId] = !state[taskId];
+  saveState(state);
+  refreshUI();
+}
+
+function resetWeek(weekNum) {
+  const state = loadState();
+  const week = PLAN.find(w => w.week === weekNum);
+  if (!week) return;
+  if (!confirm('Reset all tasks for Week ' + weekNum + '? This cannot be undone.')) return;
+  week.days.forEach(d => d.tasks.forEach(t => { delete state[t.id]; }));
+  saveState(state);
+  refreshUI();
+}
+
+/* ══════════════════════════════════════════════
+   RENDER WEEKLY PLANNER
+══════════════════════════════════════════════ */
+let activeWeek = 1;
+
+function getWeekStats(week) {
+  const state = loadState();
+  let total = 0, done = 0;
+  week.days.forEach(d => d.tasks.forEach(t => { total++; if (state[t.id]) done++; }));
+  return { total, done, pct: total > 0 ? Math.round(done/total*100) : 0 };
+}
+
+function getGlobalStats() {
+  const state = loadState();
+  let total = 0, done = 0, carried = 0;
+  PLAN.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
+    total++;
+    if (state[t.id]) done++;
+  })));
+  return { total, done, pct: total > 0 ? Math.round(done/total*100) : 0, carried };
+}
+
+const TAG_COLORS = {
+  profiles:   {bg:'#E6F1FB', color:'#0C447C'},
+  sysdesign:  {bg:'#EEEDFE', color:'#3C3489'},
+  data:       {bg:'#EAF3DE', color:'#27500A'},
+  cloud:      {bg:'#E1F5EE', color:'#085041'},
+  ai:         {bg:'#FAECE7', color:'#712B13'},
+  behavioral: {bg:'#FAEEDA', color:'#633806'},
+  faang:      {bg:'#FCEBEB', color:'#791F1F'},
+  linkedin:   {bg:'#E6F1FB', color:'#0C447C'},
+  portfolio:  {bg:'#EAF3DE', color:'#27500A'},
+  binder:     {bg:'#FAEEDA', color:'#633806'},
+  admin:      {bg:'#F1EFE8', color:'#5F5E5A'}
+};
+
+function tagHtml(tags) {
+  return (tags||[]).map(t => {
+    const c = TAG_COLORS[t] || {bg:'#F1EFE8', color:'#5F5E5A'};
+    return `<span class="task-tag" style="background:${c.bg};color:${c.color}">${t}</span>`;
+  }).join('');
+}
+
+function renderWeeklyPlanner() {
+  const state = loadState();
+
+  // Global stats
+  const gs = getGlobalStats();
+  document.getElementById('gs-total').textContent = gs.total;
+  document.getElementById('gs-done').textContent = gs.done;
+  document.getElementById('gs-pct').textContent = gs.pct + '%';
+
+  // Week navigation
+  const navEl = document.getElementById('week-nav');
+  navEl.innerHTML = PLAN.map(w => {
+    const st = getWeekStats(w);
+    let cls = 'week-btn';
+    if (w.week === activeWeek) cls += ' active';
+    else if (st.pct === 100) cls += ' complete';
+    else if (st.pct > 0) cls += ' partial';
+    return `<button class="${cls}" onclick="setWeek(${w.week})" title="${w.theme}">W${w.week} ${st.pct===100?'✓':st.pct>0?'◑':''}</button>`;
+  }).join('');
+
+  // Week panels
+  const panelsEl = document.getElementById('week-panels');
+  const week = PLAN.find(w => w.week === activeWeek);
+  if (!week) return;
+
+  const st = getWeekStats(week);
+  const phaseColors = {
+    'Month 1 — Foundation': {bg:'#E6F1FB', color:'#0C447C'},
+    'Month 2 — Depth': {bg:'#EAF3DE', color:'#27500A'},
+    'Month 3 — Practice': {bg:'#EEEDFE', color:'#3C3489'},
+    'Month 4 — Application': {bg:'#FAEEDA', color:'#633806'},
+    'Month 5 — Interview Loops': {bg:'#FCEBEB', color:'#791F1F'},
+    'Month 5–6 — Close': {bg:'#E1F5EE', color:'#085041'}
+  };
+  const pc = phaseColors[week.phase] || {bg:'#F1EFE8', color:'#5F5E5A'};
+
+  let html = `
+    <div class="card">
+      <div class="week-header">
+        <div class="week-meta">
+          <h2>Week ${week.week} — ${week.theme}</h2>
+          <p>${week.focus}</p>
+          <div style="margin-top:6px">
+            <span class="task-tag" style="background:${pc.bg};color:${pc.color};font-size:11px;padding:2px 8px">${week.phase}</span>
+          </div>
+        </div>
+        <div class="week-progress-wrap">
+          <div class="week-progress-num">${st.pct}%</div>
+          <div class="week-progress-lbl">${st.done} / ${st.total} done</div>
+          <div class="week-progress-bar"><div class="week-progress-fill" style="width:${st.pct}%"></div></div>
+          <button class="reset-btn" style="margin-top:8px;float:none;display:block" onclick="resetWeek(${week.week})">Reset week</button>
+        </div>
+      </div>`;
+
+  const DAY_NAMES = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday'};
+  week.days.forEach(day => {
+    const dayDone = day.tasks.filter(t => state[t.id]).length;
+    html += `<div class="day-block">
+      <div class="day-label">
+        <span>${DAY_NAMES[day.label] || day.label}</span>
+        <span class="day-badge" style="background:${dayDone===day.tasks.length?'#EAF3DE':'#F1EFE8'};color:${dayDone===day.tasks.length?'#27500A':'#5F5E5A'}">${dayDone}/${day.tasks.length}</span>
+      </div>`;
+    day.tasks.forEach(task => {
+      const done = !!state[task.id];
+      html += `<div class="task-item ${done?'done':''}" onclick="toggleTask('${task.id}')">
+        <div class="task-cb"><span class="task-cb-tick">✓</span></div>
+        <div class="task-body">
+          <div class="task-title">${task.title}</div>
+          <div class="task-text">${task.text}</div>
+          <div>${tagHtml(task.tags)}</div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  // Carried-forward items (incomplete tasks from prior weeks)
+  const prevWeeks = PLAN.filter(w => w.week < activeWeek);
+  const carriedItems = [];
+  prevWeeks.forEach(w => {
+    w.days.forEach(d => {
+      d.tasks.forEach(t => {
+        if (!state[t.id]) carriedItems.push({...t, fromWeek: w.week, fromTheme: w.theme});
+      });
+    });
+  });
+
+  // Update carried count in summary
+  document.getElementById('gs-carried').textContent = carriedItems.length;
+
+  if (carriedItems.length > 0) {
+    const show = carriedItems.slice(0, 8);
+    html += `<div class="carried-section">
+      <div class="carried-title">⏳ Carried forward from previous weeks (${carriedItems.length} incomplete)</div>`;
+    show.forEach(t => {
+      const done = !!state[t.id];
+      html += `<div class="task-item ${done?'done':''}" onclick="toggleTask('${t.id}')" style="margin-bottom:4px">
+        <div class="task-cb"><span class="task-cb-tick">✓</span></div>
+        <div class="task-body">
+          <div class="task-title">${t.title} <span style="font-size:10px;color:var(--text3);font-weight:400">— from W${t.fromWeek}</span></div>
+          <div class="task-text">${t.text}</div>
+          <div>${tagHtml(t.tags)}</div>
+        </div>
+      </div>`;
+    });
+    if (carriedItems.length > 8) {
+      html += `<div style="font-size:12px;color:var(--amber-text);padding:6px 0">+${carriedItems.length-8} more — go back to previous weeks to see all.</div>`;
+    }
+    html += '</div>';
+  }
+
+  html += '</div>';
+  panelsEl.innerHTML = html;
+}
+
+function setWeek(n) {
+  activeWeek = n;
+  renderWeeklyPlanner();
+  window.scrollTo(0, 0);
+}
+
+function refreshUI() {
+  if (document.getElementById('sec-weekly').classList.contains('active')) {
+    renderWeeklyPlanner();
+  }
+}
+
+/* ══════════════════════════════════════════════
+   SUNDAY 10 AM IST REMINDER SYSTEM
+   Uses the Web Notifications API + localStorage
+   to schedule a check on page load each Sunday.
+══════════════════════════════════════════════ */
+function requestNotifPermission() {
+  if (!('Notification' in window)) {
+    alert('Your browser does not support notifications. Open this tool on a desktop browser like Chrome or Edge to enable reminders.');
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    localStorage.setItem('jobprep2026_notif', perm);
+    updateNotifBanner(perm);
+    if (perm === 'granted') {
+      alert('Reminders enabled! Every time you open this tool on a Sunday morning, you\'ll get a notification to review your weekly checklist. Tip: bookmark this page and open it Sunday at 10 AM IST.');
+    } else {
+      alert('Notifications blocked. To enable later, click the lock icon in your browser\'s address bar and allow notifications for this site.');
+    }
+  });
+}
+
+function updateNotifBanner(perm) {
+  const btn = document.getElementById('notif-btn');
+  const banner = document.getElementById('notif-banner');
+  if (!btn) return;
+  if (perm === 'granted') {
+    btn.textContent = '✓ Reminders active';
+    btn.classList.add('granted');
+    btn.onclick = null;
+    banner.querySelector('p').innerHTML = '<strong>Sunday 10 AM reminders are active</strong> — Open this tool every Sunday morning to get your reminder and review your weekly checklist.';
+  } else if (perm === 'denied') {
+    btn.textContent = 'Blocked by browser';
+    btn.classList.add('denied');
+    btn.onclick = null;
+    banner.querySelector('p').innerHTML = '<strong>Notifications are blocked</strong> — Click the lock icon in your browser address bar → Site settings → Notifications → Allow. Then refresh.';
+  }
+}
+
+function checkSundayReminder() {
+  const perm = Notification.permission;
+  if (perm !== 'granted') return;
+
+  const now = new Date();
+  const isSunday = now.getDay() === 0;
+  const hour = now.getHours();
+  // IST = UTC+5:30. We fire if it's Sunday locally and hour is 9–12 (allows a 2-hr buffer around 10 AM)
+  if (!isSunday || hour < 9 || hour > 12) return;
+
+  const lastFired = localStorage.getItem('jobprep2026_last_notif');
+  const today = now.toDateString();
+  if (lastFired === today) return; // already fired today
+
+  const gs = getGlobalStats();
+  const week = PLAN.find(w => w.week === activeWeek) || PLAN[0];
+  const st = getWeekStats(week);
+  const incomplete = st.total - st.done;
+
+  const n = new Notification('📅 Job Prep 2026 — Sunday Review', {
+    body: `Week ${week.week}: ${st.done}/${st.total} tasks done. ${incomplete > 0 ? incomplete + ' items to review or carry forward.' : 'Week complete! Start Week ' + (week.week + 1) + '.'} Overall: ${gs.pct}% across all 24 weeks.`,
+    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📅</text></svg>',
+    badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📅</text></svg>',
+    requireInteraction: true
+  });
+  n.onclick = function() { window.focus(); showSection('weekly'); n.close(); };
+  localStorage.setItem('jobprep2026_last_notif', today);
+}
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  // Set active week to the first incomplete week
+  const state = loadState();
+  let found = false;
+  for (let i = 0; i < PLAN.length; i++) {
+    const w = PLAN[i];
+    const st = getWeekStats(w);
+    if (st.pct < 100) { activeWeek = w.week; found = true; break; }
+  }
+  if (!found) activeWeek = PLAN[PLAN.length - 1].week;
+
+  // Update notification banner based on saved permission
+  const savedPerm = localStorage.getItem('jobprep2026_notif') || Notification.permission;
+  updateNotifBanner(savedPerm);
+
+  // Fire Sunday reminder if conditions met
+  checkSundayReminder();
+});
+</script>
+</body>
+</html>
