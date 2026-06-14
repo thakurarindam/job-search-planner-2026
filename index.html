@@ -393,6 +393,27 @@
 </head>
 <body>
 
+<!-- PASSWORD GATE -->
+<div id="pw-gate" style="position:fixed;inset:0;z-index:9999;background:#f0eeea;display:flex;align-items:center;justify-content:center;min-height:100vh">
+  <div style="background:#ffffff;border:0.5px solid rgba(0,0,0,0.18);border-radius:12px;padding:2.5rem 2rem;width:100%;max-width:380px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+    <div style="width:52px;height:52px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:22px">🔒</div>
+    <h1 style="font-size:18px;font-weight:600;margin-bottom:6px;color:#1a1a18">Job Prep 2026</h1>
+    <p style="font-size:13px;color:#5a5a56;margin-bottom:1.5rem;line-height:1.5">Staff TPM Command Center<br>Enter your password to continue</p>
+    <input type="password" id="pw-input" placeholder="Password" autofocus
+      style="width:100%;padding:10px 14px;border:0.5px solid rgba(0,0,0,0.18);border-radius:8px;background:#fff;color:#1a1a18;font-size:14px;margin-bottom:8px;outline:none;font-family:inherit"
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <div id="pw-error" style="font-size:12px;color:#E24B4A;margin-bottom:8px;min-height:16px"></div>
+    <button onclick="checkPw()"
+      style="width:100%;padding:10px;background:#378ADD;color:white;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">
+      Unlock
+    </button>
+    <p style="font-size:11px;color:#8a8a84;margin-top:1.25rem">Your progress is saved locally in this browser</p>
+  </div>
+</div>
+
+<!-- MAIN APP (hidden until authenticated) -->
+<div id="app-root" style="display:none">
+
 <!-- HEADER -->
 <header class="site-header">
   <div class="site-title">
@@ -1439,9 +1460,46 @@
 </main>
 </div>
 
-<footer class="site-footer">
+</div><!-- /app-root -->
+
+<footer class="site-footer" id="app-footer" style="display:none">
   Job Prep 2026 — Arindam · Staff TPM · Progress auto-saved in your browser · Last updated June 2026
 </footer>
+
+<script>
+/* ── PASSWORD AUTH ─────────────────────────────── */
+function checkPw() {
+  const val = document.getElementById('pw-input').value;
+  const errEl = document.getElementById('pw-error');
+  if (val === 'prep@2026') {
+    sessionStorage.setItem('jobprep2026_auth', '1');
+    unlockApp();
+  } else {
+    errEl.textContent = 'Incorrect password. Please try again.';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+    setTimeout(() => { errEl.textContent = ''; }, 3000);
+  }
+}
+
+function unlockApp() {
+  document.getElementById('pw-gate').style.display = 'none';
+  document.getElementById('app-root').style.display = 'block';
+  document.getElementById('app-footer').style.display = 'block';
+}
+
+(function initAuth() {
+  if (sessionStorage.getItem('jobprep2026_auth') === '1') {
+    unlockApp();
+  } else {
+    document.getElementById('pw-gate').style.display = 'flex';
+    setTimeout(() => {
+      const el = document.getElementById('pw-input');
+      if (el) el.focus();
+    }, 100);
+  }
+})();
+</script>
 
 <script>
 /* ══════════════════════════════════════════════
